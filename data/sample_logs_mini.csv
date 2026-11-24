@@ -1,0 +1,19 @@
+timestamp,source,event_type,username,source_ip,message
+2026-03-02 09:00:05,auth_server,LOGIN_SUCCESS,sara,192.168.1.10,User logged in
+2026-03-02 09:02:41,auth_server,LOGIN_SUCCESS,bilal,192.168.1.11,User logged in
+2026-03-02 09:15:12,auth_server,LOGIN_FAILED,sara,192.168.1.10,Wrong password
+2026-03-02 09:15:30,auth_server,LOGIN_SUCCESS,sara,192.168.1.10,User logged in
+2026-03-02 10:00:01,auth_server,LOGIN_FAILED,ali,203.0.113.50,Wrong password
+2026-03-02 10:00:09,auth_server,LOGIN_FAILED,ali,203.0.113.50,Wrong password
+2026-03-02 10:00:17,auth_server,LOGIN_FAILED,ali,203.0.113.50,Wrong password
+2026-03-02 10:00:25,auth_server,LOGIN_FAILED,ali,203.0.113.50,Wrong password
+2026-03-02 10:00:33,auth_server,LOGIN_FAILED,ali,203.0.113.50,Wrong password
+2026-03-02 10:00:41,auth_server,LOGIN_SUCCESS,ali,203.0.113.50,User logged in
+2026-03-02 10:05:00,file_server,ACCESS_DENIED,bilal,192.168.1.11,Denied: /finance/salaries.xlsx
+2026-03-02 10:05:20,file_server,ACCESS_DENIED,bilal,192.168.1.11,Denied: /finance/salaries.xlsx
+2026-03-02 10:30:00,admin_console,USER_CREATED,ali,203.0.113.50,New account backdoor01 created
+2026-03-02 10:31:10,admin_console,ADDED_TO_ADMIN_GROUP,ali,203.0.113.50,backdoor01 added to Administrators
+2026-03-02 11:00:00,auth_server,LOGIN_SUCCESS,zainab,192.168.1.12,User logged in
+not-a-time,auth_server,LOGIN_FAILED,zainab,192.168.1.12,Wrong password
+2026-03-02 12:00:00,auth_server,,zainab,192.168.1.12,Event type missing
+2026-03-02 12:00:00,auth_server,LOGOUT,sara,192.168.1.10,User logged out
