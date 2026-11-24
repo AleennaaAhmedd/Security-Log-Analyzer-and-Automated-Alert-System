@@ -84,3 +84,7 @@ GitHub: [AleennaaAhmedd](https://github.com/AleennaaAhmedd)
 ## Acknowledgements and References
 
 Python documentation, SQLite documentation, MITRE ATT&CK, and NIST SP 800-61 are used as reference material. A full reference list will be added in the project report.
+
+## Progress
+
+- Week 1: Proposal, repository setup, log format inspection, and a sample log explorer script (done).
