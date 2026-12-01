@@ -1,0 +1,409 @@
+timestamp,source,event_type,username,source_ip,message
+2026-03-02 01:15:00,auth_server,LOGIN_SUCCESS,nightguard,192.168.1.70,User logged in
+2026-03-02 02:30:00,auth_server,LOGIN_SUCCESS,nightowl,203.0.113.50,User logged in
+2026-03-02 03:45:00,auth_server,LOGIN_SUCCESS,ghost,203.0.113.51,User logged in
+2026-03-02 08:14:00,auth_server,LOGIN_SUCCESS,anum,192.168.1.114,User logged in
+2026-03-02 08:24:00,auth_server,LOGIN_SUCCESS,shayan,192.168.1.119,User logged in
+2026-03-02 08:26:01,file_server,FILE_ACCESS,anum,192.168.1.114,Opened /shared/budget.xlsx
+2026-03-02 08:36:30,auth_server,LOGIN_FAILED,areeba,192.168.1.120,Wrong password
+2026-03-02 08:37:00,auth_server,LOGIN_SUCCESS,areeba,192.168.1.120,User logged in
+2026-03-02 08:38:16,file_server,FILE_ACCESS,shayan,192.168.1.119,Opened /shared/slides.pptx
+2026-03-02 08:40:47,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/notes.txt
+2026-03-02 08:43:50,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/slides.pptx
+2026-03-02 08:45:00,auth_server,LOGIN_SUCCESS,maryam,192.168.1.104,User logged in
+2026-03-02 08:46:15,file_server,FILE_ACCESS,anum,192.168.1.114,Opened /shared/report.docx
+2026-03-02 08:48:42,file_server,FILE_ACCESS,maryam,192.168.1.104,Opened /shared/budget.xlsx
+2026-03-02 08:49:43,file_server,FILE_ACCESS,shayan,192.168.1.119,Opened /shared/slides.pptx
+2026-03-02 08:51:00,file_server,FILE_ACCESS,anum,192.168.1.114,Opened /shared/report.docx
+2026-03-02 08:55:00,auth_server,LOGIN_SUCCESS,noor,192.168.1.108,User logged in
+2026-03-02 08:55:55,file_server,FILE_ACCESS,shayan,192.168.1.119,Opened /shared/notes.txt
+2026-03-02 08:56:00,auth_server,LOGIN_SUCCESS,owais,192.168.1.123,User logged in
+2026-03-02 08:56:30,auth_server,LOGIN_FAILED,rizwan,192.168.1.115,Wrong password
+2026-03-02 08:57:00,auth_server,LOGIN_SUCCESS,rizwan,192.168.1.115,User logged in
+2026-03-02 08:59:47,file_server,FILE_ACCESS,maryam,192.168.1.104,Opened /shared/budget.xlsx
+2026-03-02 09:00:00,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:00:00,admin_console,USER_CREATED,it_admin,192.168.1.5,New account intern02 created (ticket 1042)
+2026-03-02 09:01:40,file_server,FILE_ACCESS,noor,192.168.1.108,Opened /shared/budget.xlsx
+2026-03-02 09:02:00,auth_server,LOGIN_SUCCESS,bilal,192.168.1.101,User logged in
+2026-03-02 09:02:30,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:02:48,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/budget.xlsx
+2026-03-02 09:03:00,auth_server,LOGOUT,anum,192.168.1.114,User logged out
+2026-03-02 09:05:00,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:05:11,file_server,FILE_ACCESS,maryam,192.168.1.104,Opened /shared/notes.txt
+2026-03-02 09:06:07,file_server,FILE_ACCESS,owais,192.168.1.123,Opened /shared/report.docx
+2026-03-02 09:06:13,file_server,FILE_ACCESS,bilal,192.168.1.101,Opened /shared/budget.xlsx
+2026-03-02 09:06:20,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/report.docx
+2026-03-02 09:06:55,auth_server,LOGOUT,shayan,192.168.1.119,User logged out
+2026-03-02 09:07:30,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:08:00,auth_server,LOGIN_SUCCESS,sana,192.168.1.122,User logged in
+2026-03-02 09:09:04,file_server,FILE_ACCESS,rizwan,192.168.1.115,Opened /shared/budget.xlsx
+2026-03-02 09:09:30,auth_server,LOGIN_FAILED,iqra,192.168.1.110,Wrong password
+2026-03-02 09:10:00,auth_server,LOGIN_SUCCESS,iqra,192.168.1.110,User logged in
+2026-03-02 09:10:00,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:12:30,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:12:46,file_server,FILE_ACCESS,iqra,192.168.1.110,Opened /shared/notes.txt
+2026-03-02 09:12:56,file_server,FILE_ACCESS,sana,192.168.1.122,Opened /shared/budget.xlsx
+2026-03-02 09:13:24,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/report.docx
+2026-03-02 09:15:00,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:17:30,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:19:46,file_server,FILE_ACCESS,rizwan,192.168.1.115,Opened /shared/slides.pptx
+2026-03-02 09:20:00,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:22:30,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:24:00,auth_server,LOGIN_SUCCESS,hira,192.168.1.106,User logged in
+2026-03-02 09:24:11,auth_server,LOGOUT,maryam,192.168.1.104,User logged out
+2026-03-02 09:24:51,file_server,FILE_ACCESS,bilal,192.168.1.101,Opened /shared/report.docx
+2026-03-02 09:25:00,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:25:07,file_server,FILE_ACCESS,noor,192.168.1.108,Opened /shared/report.docx
+2026-03-02 09:26:14,file_server,FILE_ACCESS,sana,192.168.1.122,Opened /shared/budget.xlsx
+2026-03-02 09:27:30,auth_server,LOGIN_FAILED,patient,203.0.113.60,Wrong password
+2026-03-02 09:28:20,file_server,FILE_ACCESS,rizwan,192.168.1.115,Opened /shared/budget.xlsx
+2026-03-02 09:30:00,auth_server,LOGIN_FAILED,waleed,192.168.1.60,Wrong password
+2026-03-02 09:30:15,auth_server,LOGIN_FAILED,waleed,192.168.1.60,Wrong password
+2026-03-02 09:31:00,auth_server,LOGIN_SUCCESS,taha,192.168.1.111,User logged in
+2026-03-02 09:31:00,auth_server,LOGIN_SUCCESS,waleed,192.168.1.60,User logged in
+2026-03-02 09:31:34,file_server,FILE_ACCESS,iqra,192.168.1.110,Opened /shared/budget.xlsx
+2026-03-02 09:31:42,file_server,FILE_ACCESS,owais,192.168.1.123,Opened /shared/budget.xlsx
+2026-03-02 09:35:00,auth_server,LOGIN_SUCCESS,daniyal,192.168.1.109,User logged in
+2026-03-02 09:36:59,file_server,FILE_ACCESS,taha,192.168.1.111,Opened /shared/notes.txt
+2026-03-02 09:37:00,auth_server,LOGIN_SUCCESS,zainab,192.168.1.102,User logged in
+2026-03-02 09:37:19,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/budget.xlsx
+2026-03-02 09:39:31,file_server,FILE_ACCESS,noor,192.168.1.108,Opened /shared/slides.pptx
+2026-03-02 09:39:48,file_server,FILE_ACCESS,zainab,192.168.1.102,Opened /shared/budget.xlsx
+2026-03-02 09:42:00,file_server,FILE_ACCESS,owais,192.168.1.123,Opened /shared/budget.xlsx
+2026-03-02 09:43:07,file_server,FILE_ACCESS,sana,192.168.1.122,Opened /shared/notes.txt
+2026-03-02 09:44:03,file_server,FILE_ACCESS,bilal,192.168.1.101,Opened /shared/slides.pptx
+2026-03-02 09:46:00,auth_server,LOGIN_SUCCESS,adeel,192.168.1.117,User logged in
+2026-03-02 09:46:44,file_server,FILE_ACCESS,hira,192.168.1.106,Opened /shared/budget.xlsx
+2026-03-02 09:48:14,file_server,FILE_ACCESS,taha,192.168.1.111,Opened /shared/report.docx
+2026-03-02 09:50:32,file_server,FILE_ACCESS,iqra,192.168.1.110,Opened /shared/report.docx
+2026-03-02 09:51:15,file_server,FILE_ACCESS,adeel,192.168.1.117,Opened /shared/budget.xlsx
+2026-03-02 09:51:26,file_server,FILE_ACCESS,areeba,192.168.1.120,Opened /shared/budget.xlsx
+2026-03-02 09:56:03,auth_server,LOGOUT,bilal,192.168.1.101,User logged out
+2026-03-02 09:56:20,auth_server,LOGOUT,rizwan,192.168.1.115,User logged out
+2026-03-02 09:58:10,file_server,FILE_ACCESS,taha,192.168.1.111,Opened /shared/report.docx
+2026-03-02 09:58:46,file_server,FILE_ACCESS,daniyal,192.168.1.109,Opened /shared/report.docx
+2026-03-02 09:59:49,file_server,FILE_ACCESS,adeel,192.168.1.117,Opened /shared/slides.pptx
+2026-03-02 10:00:00,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:05,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:10,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:15,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:20,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:25,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:30,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:31,auth_server,LOGOUT,noor,192.168.1.108,User logged out
+2026-03-02 10:00:35,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:40,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:45,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:50,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:00:55,auth_server,LOGIN_FAILED,admin,203.0.113.10,Wrong password
+2026-03-02 10:02:00,auth_server,LOGIN_SUCCESS,faizan,192.168.1.121,User logged in
+2026-03-02 10:04:15,file_server,FILE_ACCESS,zainab,192.168.1.102,Opened /shared/notes.txt
+2026-03-02 10:04:58,file_server,FILE_ACCESS,sana,192.168.1.122,Opened /shared/report.docx
+2026-03-02 10:05:10,auth_server,LOGOUT,taha,192.168.1.111,User logged out
+2026-03-02 10:06:16,file_server,FILE_ACCESS,adeel,192.168.1.117,Opened /shared/budget.xlsx
+2026-03-02 10:06:21,file_server,FILE_ACCESS,owais,192.168.1.123,Opened /shared/budget.xlsx
+2026-03-02 10:06:26,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/notes.txt
+2026-03-02 10:06:30,auth_server,LOGIN_FAILED,sara,192.168.1.100,Wrong password
+2026-03-02 10:07:00,auth_server,LOGIN_SUCCESS,sara,192.168.1.100,User logged in
+2026-03-02 10:10:04,file_server,FILE_ACCESS,hira,192.168.1.106,Opened /shared/report.docx
+2026-03-02 10:12:51,file_server,FILE_ACCESS,iqra,192.168.1.110,Opened /shared/budget.xlsx
+2026-03-02 10:14:24,file_server,FILE_ACCESS,zainab,192.168.1.102,Opened /shared/budget.xlsx
+2026-03-02 10:14:26,auth_server,LOGOUT,areeba,192.168.1.120,User logged out
+2026-03-02 10:16:00,auth_server,LOGIN_SUCCESS,hamza,192.168.1.103,User logged in
+2026-03-02 10:16:39,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/notes.txt
+2026-03-02 10:16:45,file_server,FILE_ACCESS,adeel,192.168.1.117,Opened /shared/budget.xlsx
+2026-03-02 10:19:14,file_server,FILE_ACCESS,iqra,192.168.1.110,Opened /shared/budget.xlsx
+2026-03-02 10:19:56,file_server,FILE_ACCESS,hira,192.168.1.106,Opened /shared/report.docx
+2026-03-02 10:21:13,file_server,FILE_ACCESS,adeel,192.168.1.117,Opened /shared/report.docx
+2026-03-02 10:22:42,file_server,FILE_ACCESS,daniyal,192.168.1.109,Opened /shared/notes.txt
+2026-03-02 10:25:55,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/slides.pptx
+2026-03-02 10:26:30,file_server,FILE_ACCESS,zainab,192.168.1.102,Opened /shared/report.docx
+2026-03-02 10:27:00,auth_server,LOGIN_SUCCESS,salman,192.168.1.113,User logged in
+2026-03-02 10:27:13,auth_server,LOGOUT,adeel,192.168.1.117,User logged out
+2026-03-02 10:28:50,file_server,FILE_ACCESS,sana,192.168.1.122,Opened /shared/notes.txt
+2026-03-02 10:30:00,auth_server,LOGIN_FAILED,ayesha,192.168.1.61,Wrong password
+2026-03-02 10:30:10,auth_server,LOGIN_FAILED,ayesha,192.168.1.61,Wrong password
+2026-03-02 10:30:20,auth_server,LOGIN_FAILED,ayesha,192.168.1.61,Wrong password
+2026-03-02 10:30:30,auth_server,LOGIN_FAILED,ayesha,192.168.1.61,Wrong password
+2026-03-02 10:31:00,auth_server,LOGIN_SUCCESS,fahad,192.168.1.107,User logged in
+2026-03-02 10:31:00,auth_server,LOGIN_SUCCESS,laiba,192.168.1.112,User logged in
+2026-03-02 10:31:00,auth_server,LOGIN_SUCCESS,ayesha,192.168.1.61,User logged in
+2026-03-02 10:32:17,file_server,FILE_ACCESS,sara,192.168.1.100,Opened /shared/budget.xlsx
+2026-03-02 10:32:21,file_server,FILE_ACCESS,hira,192.168.1.106,Opened /shared/notes.txt
+2026-03-02 10:32:21,auth_server,LOGOUT,owais,192.168.1.123,User logged out
+2026-03-02 10:32:37,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/notes.txt
+2026-03-02 10:34:00,auth_server,LOGIN_SUCCESS,mahnoor,192.168.1.118,User logged in
+2026-03-02 10:36:00,auth_server,LOGIN_SUCCESS,kinza,192.168.1.116,User logged in
+2026-03-02 10:36:34,file_server,FILE_ACCESS,hira,192.168.1.106,Opened /shared/notes.txt
+2026-03-02 10:38:59,file_server,FILE_ACCESS,mahnoor,192.168.1.118,Opened /shared/budget.xlsx
+2026-03-02 10:39:03,file_server,FILE_ACCESS,iqra,192.168.1.110,Opened /shared/report.docx
+2026-03-02 10:40:36,file_server,FILE_ACCESS,zainab,192.168.1.102,Opened /shared/notes.txt
+2026-03-02 10:41:25,file_server,FILE_ACCESS,sara,192.168.1.100,Opened /shared/report.docx
+2026-03-02 10:41:29,file_server,FILE_ACCESS,hamza,192.168.1.103,Opened /shared/report.docx
+2026-03-02 10:45:03,file_server,FILE_ACCESS,daniyal,192.168.1.109,Opened /shared/report.docx
+2026-03-02 10:45:50,file_server,FILE_ACCESS,kinza,192.168.1.116,Opened /shared/slides.pptx
+2026-03-02 10:46:25,file_server,FILE_ACCESS,mahnoor,192.168.1.118,Opened /shared/slides.pptx
+2026-03-02 10:46:48,file_server,FILE_ACCESS,salman,192.168.1.113,Opened /shared/budget.xlsx
+2026-03-02 10:47:34,auth_server,LOGOUT,hira,192.168.1.106,User logged out
+2026-03-02 10:48:57,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/report.docx
+2026-03-02 10:50:49,file_server,FILE_ACCESS,laiba,192.168.1.112,Opened /shared/budget.xlsx
+2026-03-02 10:51:26,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/report.docx
+2026-03-02 10:52:30,auth_server,LOGIN_FAILED,usman,192.168.1.105,Wrong password
+2026-03-02 10:53:00,auth_server,LOGIN_SUCCESS,usman,192.168.1.105,User logged in
+2026-03-02 10:53:29,file_server,FILE_ACCESS,fahad,192.168.1.107,Opened /shared/budget.xlsx
+2026-03-02 10:54:00,auth_server,LOGIN_SUCCESS,rabia,192.168.1.124,User logged in
+2026-03-02 10:54:50,auth_server,LOGOUT,sana,192.168.1.122,User logged out
+2026-03-02 10:55:34,file_server,FILE_ACCESS,hamza,192.168.1.103,Opened /shared/notes.txt
+2026-03-02 10:56:00,file_server,FILE_ACCESS,faizan,192.168.1.121,Opened /shared/budget.xlsx
+2026-03-02 10:56:36,auth_server,LOGOUT,zainab,192.168.1.102,User logged out
+2026-03-02 10:57:31,file_server,FILE_ACCESS,laiba,192.168.1.112,Opened /shared/slides.pptx
+2026-03-02 10:59:03,auth_server,LOGOUT,daniyal,192.168.1.109,User logged out
+2026-03-02 11:00:00,auth_server,LOGIN_FAILED,guest,203.0.113.11,Wrong password
+2026-03-02 11:00:00,file_server,ACCESS_DENIED,bushra,192.168.1.62,Denied: /finance/salaries.xlsx
+2026-03-02 11:00:10,auth_server,LOGIN_FAILED,guest,203.0.113.11,Wrong password
+2026-03-02 11:00:20,auth_server,LOGIN_FAILED,guest,203.0.113.11,Wrong password
+2026-03-02 11:00:20,file_server,ACCESS_DENIED,bushra,192.168.1.62,Denied: /finance/salaries.xlsx
+2026-03-02 11:00:23,file_server,FILE_ACCESS,usman,192.168.1.105,Opened /shared/notes.txt
+2026-03-02 11:00:30,auth_server,LOGIN_FAILED,guest,203.0.113.11,Wrong password
+2026-03-02 11:00:40,auth_server,LOGIN_FAILED,guest,203.0.113.11,Wrong password
+2026-03-02 11:00:40,file_server,ACCESS_DENIED,bushra,192.168.1.62,Denied: /finance/salaries.xlsx
+2026-03-02 11:01:00,file_server,ACCESS_DENIED,bushra,192.168.1.62,Denied: /finance/salaries.xlsx
+2026-03-02 11:01:02,file_server,FILE_ACCESS,kinza,192.168.1.116,Opened /shared/report.docx
+2026-03-02 11:03:03,auth_server,LOGOUT,iqra,192.168.1.110,User logged out
+2026-03-02 11:03:37,file_server,FILE_ACCESS,fahad,192.168.1.107,Opened /shared/budget.xlsx
+2026-03-02 11:03:38,file_server,FILE_ACCESS,mahnoor,192.168.1.118,Opened /shared/slides.pptx
+2026-03-02 11:05:12,file_server,FILE_ACCESS,sara,192.168.1.100,Opened /shared/report.docx
+2026-03-02 11:06:44,file_server,FILE_ACCESS,kinza,192.168.1.116,Opened /shared/slides.pptx
+2026-03-02 11:09:05,file_server,FILE_ACCESS,usman,192.168.1.105,Opened /shared/notes.txt
+2026-03-02 11:09:38,auth_server,LOGOUT,mahnoor,192.168.1.118,User logged out
+2026-03-02 11:11:07,file_server,FILE_ACCESS,salman,192.168.1.113,Opened /shared/slides.pptx
+2026-03-02 11:12:31,file_server,FILE_ACCESS,rabia,192.168.1.124,Opened /shared/notes.txt
+2026-03-02 11:15:36,file_server,FILE_ACCESS,rabia,192.168.1.124,Opened /shared/slides.pptx
+2026-03-02 11:16:41,file_server,FILE_ACCESS,laiba,192.168.1.112,Opened /shared/notes.txt
+2026-03-02 11:17:00,auth_server,LOGOUT,faizan,192.168.1.121,User logged out
+2026-03-02 11:18:13,file_server,FILE_ACCESS,hamza,192.168.1.103,Opened /shared/notes.txt
+2026-03-02 11:20:11,file_server,FILE_ACCESS,kinza,192.168.1.116,Opened /shared/slides.pptx
+2026-03-02 11:25:38,file_server,FILE_ACCESS,rabia,192.168.1.124,Opened /shared/report.docx
+2026-03-02 11:28:12,auth_server,LOGOUT,sara,192.168.1.100,User logged out
+2026-03-02 11:29:12,file_server,FILE_ACCESS,fahad,192.168.1.107,Opened /shared/notes.txt
+2026-03-02 11:30:00,auth_server,LOGIN_FAILED,root,203.0.113.12,Wrong password
+2026-03-02 11:30:20,auth_server,LOGIN_FAILED,root,203.0.113.12,Wrong password
+2026-03-02 11:30:40,auth_server,LOGIN_FAILED,root,203.0.113.12,Wrong password
+2026-03-02 11:31:00,auth_server,LOGIN_FAILED,root,203.0.113.12,Wrong password
+2026-03-02 11:31:20,auth_server,LOGIN_FAILED,root,203.0.113.12,Wrong password
+2026-03-02 11:31:40,auth_server,LOGIN_FAILED,root,203.0.113.12,Wrong password
+2026-03-02 11:34:04,file_server,FILE_ACCESS,usman,192.168.1.105,Opened /shared/report.docx
+2026-03-02 11:34:48,file_server,FILE_ACCESS,salman,192.168.1.113,Opened /shared/notes.txt
+2026-03-02 11:37:06,file_server,FILE_ACCESS,kinza,192.168.1.116,Opened /shared/report.docx
+2026-03-02 11:37:41,auth_server,LOGOUT,laiba,192.168.1.112,User logged out
+2026-03-02 11:38:27,file_server,FILE_ACCESS,rabia,192.168.1.124,Opened /shared/budget.xlsx
+2026-03-02 11:41:13,auth_server,LOGOUT,hamza,192.168.1.103,User logged out
+2026-03-02 11:51:45,file_server,FILE_ACCESS,salman,192.168.1.113,Opened /shared/slides.pptx
+2026-03-02 11:54:49,file_server,FILE_ACCESS,fahad,192.168.1.107,Opened /shared/slides.pptx
+2026-03-02 11:55:44,file_server,FILE_ACCESS,usman,192.168.1.105,Opened /shared/budget.xlsx
+2026-03-02 11:59:45,auth_server,LOGOUT,salman,192.168.1.113,User logged out
+2026-03-02 12:00:00,auth_server,LOGIN_FAILED,ali,203.0.113.13,Wrong password
+2026-03-02 12:00:08,auth_server,LOGIN_FAILED,ali,203.0.113.13,Wrong password
+2026-03-02 12:00:16,auth_server,LOGIN_FAILED,ali,203.0.113.13,Wrong password
+2026-03-02 12:00:24,auth_server,LOGIN_FAILED,ali,203.0.113.13,Wrong password
+2026-03-02 12:00:32,auth_server,LOGIN_FAILED,ali,203.0.113.13,Wrong password
+2026-03-02 12:00:40,auth_server,LOGIN_FAILED,ali,203.0.113.13,Wrong password
+2026-03-02 12:00:43,file_server,FILE_ACCESS,rabia,192.168.1.124,Opened /shared/budget.xlsx
+2026-03-02 12:00:47,file_server,FILE_ACCESS,kinza,192.168.1.116,Opened /shared/report.docx
+2026-03-02 12:01:10,auth_server,LOGIN_SUCCESS,ali,203.0.113.13,User logged in
+2026-03-02 12:06:47,auth_server,LOGOUT,kinza,192.168.1.116,User logged out
+2026-03-02 12:15:14,file_server,FILE_ACCESS,fahad,192.168.1.107,Opened /shared/notes.txt
+2026-03-02 12:15:30,file_server,FILE_ACCESS,usman,192.168.1.105,Opened /shared/budget.xlsx
+2026-03-02 12:24:22,file_server,FILE_ACCESS,fahad,192.168.1.107,Opened /shared/slides.pptx
+2026-03-02 12:25:30,auth_server,LOGOUT,usman,192.168.1.105,User logged out
+2026-03-02 12:28:43,auth_server,LOGOUT,rabia,192.168.1.124,User logged out
+2026-03-02 12:30:00,auth_server,LOGIN_FAILED,farhan,203.0.113.14,Wrong password
+2026-03-02 12:30:10,auth_server,LOGIN_FAILED,farhan,203.0.113.14,Wrong password
+2026-03-02 12:30:20,auth_server,LOGIN_FAILED,farhan,203.0.113.14,Wrong password
+2026-03-02 12:30:30,auth_server,LOGIN_FAILED,farhan,203.0.113.14,Wrong password
+2026-03-02 12:30:40,auth_server,LOGIN_FAILED,farhan,203.0.113.14,Wrong password
+2026-03-02 12:31:05,auth_server,LOGIN_SUCCESS,farhan,203.0.113.14,User logged in
+2026-03-02 12:31:22,auth_server,LOGOUT,fahad,192.168.1.107,User logged out
+2026-03-02 13:00:00,admin_console,USER_CREATED,svc_web,203.0.113.20,New account backdoor01 created
+2026-03-02 13:10:00,admin_console,ADDED_TO_ADMIN_GROUP,temp_user,203.0.113.21,temp_user added to Administrators
+2026-03-02 13:20:00,admin_console,PRIVILEGE_CHANGE,contractor,203.0.113.22,contractor privilege raised to admin
+2026-03-02 13:30:00,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:01,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:02,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:03,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:04,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:05,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:06,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:07,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:08,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:09,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:10,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:11,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:12,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:13,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:14,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:15,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:16,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:17,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:18,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:19,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:20,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:21,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:22,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:23,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:24,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:25,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:26,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:27,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:28,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:29,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:30,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:31,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:32,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:33,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:34,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:35,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:36,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:37,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:38,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:39,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:40,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:41,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:42,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:43,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:44,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:45,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:46,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:47,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 13:30:48,web_server,FILE_ACCESS,backup_job,192.168.1.63,GET /index.html
+2026-03-02 14:00:00,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:00,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:01,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:01,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:02,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:02,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:03,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:03,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:04,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:04,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:05,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:05,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:06,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:06,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:07,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:07,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:08,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:08,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:09,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:09,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:10,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:10,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:11,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:11,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:12,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:12,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:13,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:13,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:14,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:14,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:15,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:15,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:16,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:16,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:17,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:17,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:18,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:18,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:19,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:19,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:20,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:20,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:21,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:21,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:22,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:22,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:23,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:23,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:24,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:24,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:25,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:25,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:26,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:26,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:27,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:27,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:28,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:28,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:29,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:00:29,web_server,FILE_ACCESS,scanner,203.0.113.30,GET /index.html
+2026-03-02 14:10:00,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:01,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:02,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:03,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:04,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:05,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:06,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:07,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:08,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:09,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:10,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:11,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:12,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:13,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:14,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:15,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:16,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:17,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:18,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:19,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:20,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:21,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:22,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:23,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:24,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:25,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:26,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:27,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:28,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:29,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:30,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:31,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:32,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:33,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:34,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:35,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:36,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:37,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:38,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:39,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:40,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:41,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:42,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:43,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:44,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:45,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:46,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:47,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:48,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 14:10:49,web_server,FILE_ACCESS,crawler,203.0.113.31,GET /index.html
+2026-03-02 15:00:00,file_server,ACCESS_DENIED,intern,203.0.113.40,Denied: /finance/salaries.xlsx
+2026-03-02 15:00:10,file_server,ACCESS_DENIED,intern,203.0.113.40,Denied: /finance/salaries.xlsx
+2026-03-02 15:00:20,file_server,ACCESS_DENIED,intern,203.0.113.40,Denied: /finance/salaries.xlsx
+2026-03-02 15:00:30,file_server,ACCESS_DENIED,intern,203.0.113.40,Denied: /finance/salaries.xlsx
+2026-03-02 15:00:40,file_server,ACCESS_DENIED,intern,203.0.113.40,Denied: /finance/salaries.xlsx
+2026-03-02 15:00:50,file_server,ACCESS_DENIED,intern,203.0.113.40,Denied: /finance/salaries.xlsx
+2026-03-02 15:10:00,file_server,ACCESS_DENIED,vendor,203.0.113.41,Denied: /finance/salaries.xlsx
+2026-03-02 15:10:15,file_server,ACCESS_DENIED,vendor,203.0.113.41,Denied: /finance/salaries.xlsx
+2026-03-02 15:10:30,file_server,ACCESS_DENIED,vendor,203.0.113.41,Denied: /finance/salaries.xlsx
+2026-03-02 15:10:45,file_server,ACCESS_DENIED,vendor,203.0.113.41,Denied: /finance/salaries.xlsx
+2026-03-02 15:11:00,file_server,ACCESS_DENIED,vendor,203.0.113.41,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:00,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:05,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:10,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:15,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:20,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:25,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:30,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:35,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:40,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx
+2026-03-02 15:20:45,file_server,ACCESS_DENIED,tempstaff,203.0.113.42,Denied: /finance/salaries.xlsx

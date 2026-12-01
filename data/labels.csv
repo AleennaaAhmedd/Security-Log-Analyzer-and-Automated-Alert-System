@@ -1,0 +1,48 @@
+case_id,description,is_suspicious,expected_rules,username,source_ip,start_time,end_time
+C001,Normal workday activity with one mistyped password,0,,sara,192.168.1.100,2026-03-02 10:06:30,2026-03-02 11:28:12
+C002,Normal workday activity,0,,bilal,192.168.1.101,2026-03-02 09:02:00,2026-03-02 09:56:03
+C003,Normal workday activity,0,,zainab,192.168.1.102,2026-03-02 09:37:00,2026-03-02 10:56:36
+C004,Normal workday activity,0,,hamza,192.168.1.103,2026-03-02 10:16:00,2026-03-02 11:41:13
+C005,Normal workday activity,0,,maryam,192.168.1.104,2026-03-02 08:45:00,2026-03-02 09:24:11
+C006,Normal workday activity with one mistyped password,0,,usman,192.168.1.105,2026-03-02 10:52:30,2026-03-02 12:25:30
+C007,Normal workday activity,0,,hira,192.168.1.106,2026-03-02 09:24:00,2026-03-02 10:47:34
+C008,Normal workday activity,0,,fahad,192.168.1.107,2026-03-02 10:31:00,2026-03-02 12:31:22
+C009,Normal workday activity,0,,noor,192.168.1.108,2026-03-02 08:55:00,2026-03-02 10:00:31
+C010,Normal workday activity,0,,daniyal,192.168.1.109,2026-03-02 09:35:00,2026-03-02 10:59:03
+C011,Normal workday activity with one mistyped password,0,,iqra,192.168.1.110,2026-03-02 09:09:30,2026-03-02 11:03:03
+C012,Normal workday activity,0,,taha,192.168.1.111,2026-03-02 09:31:00,2026-03-02 10:05:10
+C013,Normal workday activity,0,,laiba,192.168.1.112,2026-03-02 10:31:00,2026-03-02 11:37:41
+C014,Normal workday activity,0,,salman,192.168.1.113,2026-03-02 10:27:00,2026-03-02 11:59:45
+C015,Normal workday activity,0,,anum,192.168.1.114,2026-03-02 08:14:00,2026-03-02 09:03:00
+C016,Normal workday activity with one mistyped password,0,,rizwan,192.168.1.115,2026-03-02 08:56:30,2026-03-02 09:56:20
+C017,Normal workday activity,0,,kinza,192.168.1.116,2026-03-02 10:36:00,2026-03-02 12:06:47
+C018,Normal workday activity,0,,adeel,192.168.1.117,2026-03-02 09:46:00,2026-03-02 10:27:13
+C019,Normal workday activity,0,,mahnoor,192.168.1.118,2026-03-02 10:34:00,2026-03-02 11:09:38
+C020,Normal workday activity,0,,shayan,192.168.1.119,2026-03-02 08:24:00,2026-03-02 09:06:55
+C021,Normal workday activity with one mistyped password,0,,areeba,192.168.1.120,2026-03-02 08:36:30,2026-03-02 10:14:26
+C022,Normal workday activity,0,,faizan,192.168.1.121,2026-03-02 10:02:00,2026-03-02 11:17:00
+C023,Normal workday activity,0,,sana,192.168.1.122,2026-03-02 09:08:00,2026-03-02 10:54:50
+C024,Normal workday activity,0,,owais,192.168.1.123,2026-03-02 08:56:00,2026-03-02 10:32:21
+C025,Normal workday activity,0,,rabia,192.168.1.124,2026-03-02 10:54:00,2026-03-02 12:28:43
+C026,"Brute force: 12 failed logins, 5 seconds apart",1,R1,admin,203.0.113.10,2026-03-02 10:00:00,2026-03-02 10:00:55
+C027,"Exactly at threshold: 5 failed logins, 10 seconds apart",1,R1,guest,203.0.113.11,2026-03-02 11:00:00,2026-03-02 11:00:40
+C028,"Above threshold: 6 failed logins, 20 seconds apart",1,R1,root,203.0.113.12,2026-03-02 11:30:00,2026-03-02 11:31:40
+C029,6 failed logins then a successful login,1,R1;R2,ali,203.0.113.13,2026-03-02 12:00:00,2026-03-02 12:01:10
+C030,Exactly 5 failed logins then a successful login,1,R1;R2,farhan,203.0.113.14,2026-03-02 12:30:00,2026-03-02 12:31:05
+C031,New user account created from an unknown address,1,R3,svc_web,203.0.113.20,2026-03-02 13:00:00,2026-03-02 13:00:00
+C032,Account added to the Administrators group,1,R3,temp_user,203.0.113.21,2026-03-02 13:10:00,2026-03-02 13:10:00
+C033,Privilege level of an account changed,1,R3,contractor,203.0.113.22,2026-03-02 13:20:00,2026-03-02 13:20:00
+C034,Burst: 60 requests from one address in 30 seconds,1,R4,scanner,203.0.113.30,2026-03-02 14:00:00,2026-03-02 14:00:29
+C035,Exactly at threshold: 50 requests in 49 seconds,1,R4,crawler,203.0.113.31,2026-03-02 14:10:00,2026-03-02 14:10:49
+C036,"6 access-denied events, 10 seconds apart",1,R5,intern,203.0.113.40,2026-03-02 15:00:00,2026-03-02 15:00:50
+C037,Exactly at threshold: 5 access-denied events,1,R5,vendor,203.0.113.41,2026-03-02 15:10:00,2026-03-02 15:11:00
+C038,"10 access-denied events, 5 seconds apart",1,R5,tempstaff,203.0.113.42,2026-03-02 15:20:00,2026-03-02 15:20:45
+C039,Successful login at 02:30,1,R6,nightowl,203.0.113.50,2026-03-02 02:30:00,2026-03-02 02:30:00
+C040,Successful login at 03:45,1,R6,ghost,203.0.113.51,2026-03-02 03:45:00,2026-03-02 03:45:00
+C041,"Low and slow attack: 12 failed logins, 150 seconds apart",1,R1,patient,203.0.113.60,2026-03-02 09:00:00,2026-03-02 09:27:30
+C042,Two mistyped passwords then a successful login,0,,waleed,192.168.1.60,2026-03-02 09:30:00,2026-03-02 09:31:00
+C043,4 failed logins (below threshold) then a successful login,0,,ayesha,192.168.1.61,2026-03-02 10:30:00,2026-03-02 10:31:00
+C044,4 access-denied events (below threshold),0,,bushra,192.168.1.62,2026-03-02 11:00:00,2026-03-02 11:01:00
+C045,Backup job: 49 requests in 48 seconds (below threshold),0,,backup_job,192.168.1.63,2026-03-02 13:30:00,2026-03-02 13:30:48
+C046,Legitimate: IT admin creates an account (approved ticket),0,,it_admin,192.168.1.5,2026-03-02 09:00:00,2026-03-02 09:00:00
+C047,Legitimate: night-shift guard logs in at 01:15,0,,nightguard,192.168.1.70,2026-03-02 01:15:00,2026-03-02 01:15:00

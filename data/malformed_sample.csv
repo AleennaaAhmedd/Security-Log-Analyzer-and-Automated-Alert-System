@@ -1,0 +1,9 @@
+timestamp,source,event_type,username,source_ip,message
+2026-03-02 09:00:00,auth_server,LOGIN_SUCCESS,sara,192.168.1.10,User logged in
+2026-13-45 09:01:00,auth_server,LOGIN_FAILED,bilal,192.168.1.11,Invalid date
+2026-03-02 09:02:00,auth_server,,zainab,192.168.1.12,Missing event type
+,,,,,
+2026-03-02 09:03:00,auth_server,LOGIN_FAILED
+2026-03-02 09:04:00,auth_server,LOGIN_SUCCESS,hamza,192.168.1.13,User logged in
+garbage line with no commas
+2026-03-02 09:05:00,auth_server,LOGOUT,sara,192.168.1.10,User logged out
