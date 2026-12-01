@@ -88,3 +88,4 @@ Python documentation, SQLite documentation, MITRE ATT&CK, and NIST SP 800-61 are
 ## Progress
 
 - Week 1: Proposal, repository setup, log format inspection, and a sample log explorer script (done).
+- Week 2: Synthetic labelled dataset, data dictionary, rules specification, and architecture design (done).

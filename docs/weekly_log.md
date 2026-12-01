@@ -18,3 +18,23 @@ Blockers: [write honestly, or "none"]
 Next week:
 - Build the labelled dataset and data dictionary, draw the architecture diagram,
   write the rules specification, and start the literature matrix.
+
+  ## Week 2 ([start date] to [end date])
+Completed:
+- Wrote data/generate_dataset.py and generated a reproducible synthetic dataset
+  (408 events, 47 labelled test cases) plus a small malformed sample file.
+- Wrote the data dictionary and the detection rules specification (R1 to R6).
+- Created config/rules_config.json with the draft thresholds.
+- Drew the system architecture diagram.
+- Read and summarised 8 sources for the literature matrix.
+- Drafted report Chapters 1 to 4 in Google Docs.
+
+Decisions:
+- Evaluation will be at test-case level (one user and one address per case).
+- Three difficult cases were added on purpose (C041, C046, C047) to study false negatives and false positives.
+- One alert per key for R1, R4 and R5 to avoid alert flooding.
+
+Blockers: [write honestly, or "none"]
+
+Next week:
+- Write the parser (log_parser.py), rules R1 and R2, and their tests.
