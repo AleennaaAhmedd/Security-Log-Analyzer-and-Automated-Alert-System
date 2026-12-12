@@ -1,0 +1,84 @@
+# rules.py  (Week 3: helper functions + rules R1 and R2)
+# Each rule gets the list of events and its settings (from rules_config.json)
+# and returns a list of alerts.
+
+from alerts import make_alert
+
+
+def sort_by_time(events):
+    return sorted(events, key=lambda event: event["timestamp"])
+
+
+def best_window(events, window_seconds):
+    """Return the group of events that fit inside one time window and
+    has the MOST events.
+
+    Idea: think of a ruler that is window_seconds long. We slide it along the
+    time line and remember the position where it covers the most events.
+    """
+    events = sort_by_time(events)
+    best = []
+    start = 0                                    # left end of the window
+    for end in range(len(events)):               # right end of the window
+        # move the left end forward while the window is too long
+        while (events[end]["timestamp"] - events[start]["timestamp"]).total_seconds() > window_seconds:
+            start += 1
+        window = events[start:end + 1]
+        if len(window) > len(best):
+            best = window
+    return best
+
+
+def failed_logins_by_user(events):
+    """Group LOGIN_FAILED events by username, for example {"ali": [e1, e2, ...]}."""
+    groups = {}
+    for event in events:
+        if event["event_type"] == "LOGIN_FAILED" and event["username"]:
+            groups.setdefault(event["username"], []).append(event)
+    return groups
+
+
+def rule_r1(events, config):
+    """R1: repeated failed logins for one user inside one time window."""
+    threshold = config["threshold"]
+    window_seconds = config["window_seconds"]
+    high_count = threshold * config["high_multiplier"]
+
+    alerts = []
+    for user, failures in failed_logins_by_user(events).items():
+        window = best_window(failures, window_seconds)
+        count = len(window)
+        if count >= threshold:                   # at the threshold counts as a match
+            severity = "High" if count >= high_count else "Medium"
+            reason = ("%d failed logins for user '%s' within %d seconds (threshold %d)"
+                      % (count, user, window_seconds, threshold))
+            alerts.append(make_alert("R1", "Repeated failed logins", severity,
+                                     window[-1]["timestamp"], user, reason, window))
+    return alerts
+
+
+def rule_r2(events, config):
+    """R2: a successful login after repeated failed logins of the same user."""
+    needed = config["failures_needed"]
+    window_seconds = config["window_seconds"]
+    failures_by_user = failed_logins_by_user(events)
+
+    alerts = []
+    for event in sort_by_time(events):
+        if event["event_type"] != "LOGIN_SUCCESS" or not event["username"]:
+            continue
+        user = event["username"]
+
+        # failures of this user that happened BEFORE the success, inside the window
+        recent = []
+        for failure in failures_by_user.get(user, []):
+            gap = (event["timestamp"] - failure["timestamp"]).total_seconds()
+            if 0 < gap <= window_seconds:
+                recent.append(failure)
+
+        if len(recent) >= needed:
+            reason = ("Successful login for '%s' after %d failed logins within %d seconds"
+                      % (user, len(recent), window_seconds))
+            alerts.append(make_alert("R2", "Successful login after failures", "High",
+                                     event["timestamp"], user, reason, recent + [event]))
+    return alerts
