@@ -65,7 +65,14 @@ dashboard/     optional Streamlit dashboard
 
 ## Installation and Usage
 
-Setup and usage instructions will be added when the first working version is ready.
+## Installation and Usage (current version)
+
+Requirements: Python 3.10 or newer.
+
+    pip install -r requirements.txt
+    python data/generate_dataset.py      # creates the synthetic dataset
+    python src/demo_week3.py             # runs the parser and rules R1 and R2
+    python -m pytest -v                  # runs the tests
 
 ## Ethics, Privacy and Limitations
 
@@ -89,3 +96,4 @@ Python documentation, SQLite documentation, MITRE ATT&CK, and NIST SP 800-61 are
 
 - Week 1: Proposal, repository setup, log format inspection, and a sample log explorer script (done).
 - Week 2: Synthetic labelled dataset, data dictionary, rules specification, and architecture design (done).
+- Week 3: CSV parser, rules R1 and R2 with tests, and a demo script (done).

@@ -19,7 +19,7 @@ Next week:
 - Build the labelled dataset and data dictionary, draw the architecture diagram,
   write the rules specification, and start the literature matrix.
 
-  ## Week 2 ([start date] to [end date])
+  ## Week 2 
 Completed:
 - Wrote data/generate_dataset.py and generated a reproducible synthetic dataset
   (408 events, 47 labelled test cases) plus a small malformed sample file.
@@ -34,7 +34,30 @@ Decisions:
 - Three difficult cases were added on purpose (C041, C046, C047) to study false negatives and false positives.
 - One alert per key for R1, R4 and R5 to avoid alert flooding.
 
-Blockers: [write honestly, or "none"]
+Blockers: none
 
 Next week:
 - Write the parser (log_parser.py), rules R1 and R2, and their tests.
+
+## Week 3 
+Completed:
+- Wrote src/log_parser.py: reads the CSV log, validates required fields and timestamps,
+  normalizes records into dictionaries, and reports rejected rows with line number and reason.
+- Wrote src/alerts.py (make_alert) and src/rules.py with a sliding-window helper and rules R1 and R2.
+- Wrote 34 pytest tests: parser tests, R1 and R2 positive, negative and boundary tests,
+  malformed-input tests, and an integration test on the dataset.
+- Wrote src/demo_week3.py and saved the sample output in docs/sample_output_week3.txt.
+- Drafted report Chapter 5 (implementation) and the first part of Chapter 6 (testing).
+
+Decisions:
+- Alerts and events are plain dictionaries to keep the code simple.
+- Boundary tests are kept inside test_rules.py; malformed-input tests inside test_parser.py.
+- A failure counts for R2 only if it happened strictly before the successful login.
+
+Defects found and fixed: none
+
+Blockers: Initially faced a powershwell execution policy restriction and missing pytest module in the virtual environment, which were resolved.
+
+Next week:
+- Add rules R3 to R6, alert IDs, SQLite storage, JSON export, and the command-line interface (main.py).
+
