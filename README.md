@@ -88,7 +88,18 @@ Requirements: Python 3.10 or newer.
        python src/show_alerts.py
        python src/show_alerts.py ALERT-0005
 
-5. Run the tests:
+5. Evaluate the detection against the labelled test cases, and run the sensitivity and performance tests
+   (result tables are written to docs/results):
+
+       python src/evaluate.py
+       python src/sensitivity.py
+       python src/run_performance.py
+
+6. Optional dashboard (needs `pip install streamlit`; run step 3 first):
+
+       streamlit run dashboard/app.py
+
+7. Run the tests:
 
        python -m pytest -v
 
@@ -117,3 +128,10 @@ Python documentation, SQLite documentation, MITRE ATT&CK, and NIST SP 800-61 are
 - Week 2: Synthetic labelled dataset, data dictionary, rules specification, and architecture design (done).
 - Week 3: CSV parser, rules R1 and R2 with tests, and a demo script (done).
 - Week 4: All six rules, alert IDs, SQLite storage, JSON export, and a command-line interface (done).
+- Week 5: Evaluation (precision, recall, F1, false-positive rate), sensitivity and performance tests, optional dashboard (done).
+
+## Evaluation Summary
+
+On the small synthetic dataset (47 labelled test cases), the analyzer detected 15 of 16 suspicious cases
+and raised 2 false alarms for 31 benign cases (precision 0.882, recall 0.938, F1-score 0.909). These results
+come from a dataset designed by the author and do not show real-world accuracy. See docs/results for the tables.

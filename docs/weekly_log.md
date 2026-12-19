@@ -85,3 +85,29 @@ Blockers: none
 Next week:
 - Write the evaluation module (precision, recall, F1, false-positive rate), run performance tests
   with different dataset sizes, add threshold sensitivity tests, and complete Chapter 6 and 7.
+
+  ## Week 5 
+Completed:
+- Wrote src/evaluate.py: case-level confusion matrix, precision, recall, F1-score and
+  false-positive rate for all rules together and for each rule; results are saved in docs/results.
+- Wrote src/sensitivity.py: R1 results for different thresholds and time windows.
+- Wrote src/run_performance.py: processing time for 1,000 to 100,000 generated records (3 runs each).
+- Wrote dashboard/app.py with Streamlit; it only reads the saved database.
+- Wrote 18 new tests (metrics, evaluation, sensitivity, log generator); all 91 tests pass.
+- Wrote report Chapter 6 (results) and Chapter 7 (discussion) and the defect log.
+
+Findings:
+- Overall on the synthetic dataset: TP 15, FP 2, TN 29, FN 1.
+- The missed case is the slow password guessing attack; the false alarms are the legitimate
+  administrator action (R3) and the legitimate night login (R6).
+
+Decisions:
+- Metrics are calculated at case level; undefined metrics are shown as "undefined".
+- Performance is measured with randomly generated logs, so it shows speed only, not detection quality.
+
+Defects found and fixed: none
+
+Blockers: none
+
+Next week:
+- Freeze the features, check the installation on a fresh clone, finish the report, prepare the demonstration and the viva.
