@@ -1,0 +1,48 @@
+case_id,description,is_suspicious,expected_rules,fired_rules,outcome
+C001,Normal workday activity with one mistyped password,0,,,TN
+C002,Normal workday activity,0,,,TN
+C003,Normal workday activity,0,,,TN
+C004,Normal workday activity,0,,,TN
+C005,Normal workday activity,0,,,TN
+C006,Normal workday activity with one mistyped password,0,,,TN
+C007,Normal workday activity,0,,,TN
+C008,Normal workday activity,0,,,TN
+C009,Normal workday activity,0,,,TN
+C010,Normal workday activity,0,,,TN
+C011,Normal workday activity with one mistyped password,0,,,TN
+C012,Normal workday activity,0,,,TN
+C013,Normal workday activity,0,,,TN
+C014,Normal workday activity,0,,,TN
+C015,Normal workday activity,0,,,TN
+C016,Normal workday activity with one mistyped password,0,,,TN
+C017,Normal workday activity,0,,,TN
+C018,Normal workday activity,0,,,TN
+C019,Normal workday activity,0,,,TN
+C020,Normal workday activity,0,,,TN
+C021,Normal workday activity with one mistyped password,0,,,TN
+C022,Normal workday activity,0,,,TN
+C023,Normal workday activity,0,,,TN
+C024,Normal workday activity,0,,,TN
+C025,Normal workday activity,0,,,TN
+C026,"Brute force: 12 failed logins, 5 seconds apart",1,R1,R1,TP
+C027,"Exactly at threshold: 5 failed logins, 10 seconds apart",1,R1,R1,TP
+C028,"Above threshold: 6 failed logins, 20 seconds apart",1,R1,R1,TP
+C029,6 failed logins then a successful login,1,R1;R2,R1;R2,TP
+C030,Exactly 5 failed logins then a successful login,1,R1;R2,R1;R2,TP
+C031,New user account created from an unknown address,1,R3,R3,TP
+C032,Account added to the Administrators group,1,R3,R3,TP
+C033,Privilege level of an account changed,1,R3,R3,TP
+C034,Burst: 60 requests from one address in 30 seconds,1,R4,R4,TP
+C035,Exactly at threshold: 50 requests in 49 seconds,1,R4,R4,TP
+C036,"6 access-denied events, 10 seconds apart",1,R5,R5,TP
+C037,Exactly at threshold: 5 access-denied events,1,R5,R5,TP
+C038,"10 access-denied events, 5 seconds apart",1,R5,R5,TP
+C039,Successful login at 02:30,1,R6,R6,TP
+C040,Successful login at 03:45,1,R6,R6,TP
+C041,"Low and slow attack: 12 failed logins, 150 seconds apart",1,R1,,FN
+C042,Two mistyped passwords then a successful login,0,,,TN
+C043,4 failed logins (below threshold) then a successful login,0,,,TN
+C044,4 access-denied events (below threshold),0,,,TN
+C045,Backup job: 49 requests in 48 seconds (below threshold),0,,,TN
+C046,Legitimate: IT admin creates an account (approved ticket),0,,R3,FP
+C047,Legitimate: night-shift guard logs in at 01:15,0,,R6,FP

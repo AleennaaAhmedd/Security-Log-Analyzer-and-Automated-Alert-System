@@ -1,0 +1,2 @@
+tp,fp,tn,fn,precision,recall,f1,false_positive_rate
+15,2,29,1,0.882,0.938,0.909,0.065

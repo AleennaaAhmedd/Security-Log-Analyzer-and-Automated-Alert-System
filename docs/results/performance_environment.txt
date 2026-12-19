@@ -1,0 +1,6 @@
+Date: 2026-12-20
+Python: 3.14.3
+System: Windows-10-10.0.19045-SP0
+Processor: Intel64 Family 6 Model 69 Stepping 1, GenuineIntel
+CPU cores: 4
+Runs per size: 3 (the table shows the average)
