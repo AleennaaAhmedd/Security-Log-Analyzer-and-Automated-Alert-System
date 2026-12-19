@@ -61,3 +61,27 @@ Blockers: Initially faced a powershwell execution policy restriction and missing
 Next week:
 - Add rules R3 to R6, alert IDs, SQLite storage, JSON export, and the command-line interface (main.py).
 
+## Week 4 
+Completed:
+- Added rules R3, R4, R5 and R6 to src/rules.py, and run_all_rules to run all six rules.
+- Added alert IDs (ALERT-0001 onwards) in src/alerts.py.
+- Wrote src/storage.py: SQLite database (events, rejected and alerts tables), JSON export of alerts,
+  and a summary read back from the database. All queries use parameters.
+- Wrote src/main.py: command-line interface with --input, --config, --db and --json options,
+  clear error messages, and a summary with counts by rule and severity and the processing time.
+- Wrote src/show_alerts.py to list alerts and trace an alert to its evidence events and file lines.
+- Wrote 39 new tests (R3 to R6, storage, end-to-end integration); all 73 tests pass.
+- Drafted report Chapter 5 (rules R3 to R6, storage, interface) and extended Chapter 6.
+
+Decisions:
+- One alert per user or address for R1, R4 and R5; one alert per event for R3 and R6.
+- Each run replaces the database so that the same input always gives the same stored result.
+- The summary is read from the saved database, not from memory.
+
+Defects found and fixed: none
+
+Blockers: none
+
+Next week:
+- Write the evaluation module (precision, recall, F1, false-positive rate), run performance tests
+  with different dataset sizes, add threshold sensitivity tests, and complete Chapter 6 and 7.

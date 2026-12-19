@@ -65,15 +65,34 @@ dashboard/     optional Streamlit dashboard
 
 ## Installation and Usage
 
-## Installation and Usage (current version)
-
 Requirements: Python 3.10 or newer.
 
-    pip install -r requirements.txt
-    python data/generate_dataset.py      # creates the synthetic dataset
-    python src/demo_week3.py             # runs the parser and rules R1 and R2
-    python -m pytest -v                  # runs the tests
+1. Create and activate a virtual environment, then install the dependencies:
 
+       python -m venv venv
+       pip install -r requirements.txt
+
+2. Generate the synthetic dataset:
+
+       python data/generate_dataset.py
+
+3. Analyze a log file (results are saved in the output folder):
+
+       python src/main.py --input data/sample_logs.csv
+
+   Options: `--config` (rule settings, default config/rules_config.json), `--db` (SQLite file,
+   default output/results.db) and `--json` (alerts file, default output/alerts.json).
+
+4. Look at the saved alerts and trace one alert to its evidence:
+
+       python src/show_alerts.py
+       python src/show_alerts.py ALERT-0005
+
+5. Run the tests:
+
+       python -m pytest -v
+
+On Windows, replace `python` with `.\venv\Scripts\python.exe` if the virtual environment is not activated.
 ## Ethics, Privacy and Limitations
 
 - Only synthetic, public, or explicitly authorized logs are used. No real personal or confidential logs are included.
@@ -97,3 +116,4 @@ Python documentation, SQLite documentation, MITRE ATT&CK, and NIST SP 800-61 are
 - Week 1: Proposal, repository setup, log format inspection, and a sample log explorer script (done).
 - Week 2: Synthetic labelled dataset, data dictionary, rules specification, and architecture design (done).
 - Week 3: CSV parser, rules R1 and R2 with tests, and a demo script (done).
+- Week 4: All six rules, alert IDs, SQLite storage, JSON export, and a command-line interface (done).
