@@ -1,0 +1,77 @@
+# storage.py  (Week 4)
+# Purpose: save events, rejected rows and alerts in a SQLite database,
+# export alerts to a JSON file, and read a summary back from the database.
+# All SQL uses ? placeholders (parameters), never text pasted into the query.
+
+import json
+import os
+import sqlite3
+
+TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+
+def make_folder_for(path):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+
+
+def save_to_database(db_path, events, rejected, alerts):
+    """Create the tables again and save everything (a new run replaces the old one)."""
+    make_folder_for(db_path)
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+
+    for table in ["events", "rejected", "alerts"]:
+        cur.execute("DROP TABLE IF EXISTS " + table)      # fixed names, not user input
+
+    cur.execute("""CREATE TABLE events (
+        event_id INTEGER PRIMARY KEY, timestamp TEXT, source TEXT, event_type TEXT,
+        username TEXT, source_ip TEXT, message TEXT, line_no INTEGER)""")
+    cur.execute("CREATE TABLE rejected (line_no INTEGER, reason TEXT)")
+    cur.execute("""CREATE TABLE alerts (
+        alert_id TEXT PRIMARY KEY, rule_id TEXT, rule_name TEXT, severity TEXT,
+        timestamp TEXT, affected_entity TEXT, reason TEXT, evidence_event_ids TEXT)""")
+
+    cur.executemany("INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    [(e["event_id"], e["timestamp"].strftime(TIME_FORMAT), e["source"],
+                      e["event_type"], e["username"], e["source_ip"], e["message"],
+                      e["line_no"]) for e in events])
+    cur.executemany("INSERT INTO rejected VALUES (?, ?)",
+                    [(r["line_no"], r["reason"]) for r in rejected])
+    cur.executemany("INSERT INTO alerts VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    [(a["alert_id"], a["rule_id"], a["rule_name"], a["severity"],
+                      a["timestamp"].strftime(TIME_FORMAT), a["affected_entity"],
+                      a["reason"], ",".join(str(i) for i in a["evidence_event_ids"]))
+                     for a in alerts])
+    conn.commit()
+    conn.close()
+
+
+def export_alerts_json(json_path, alerts):
+    """Write the alerts to a JSON file."""
+    make_folder_for(json_path)
+    rows = []
+    for alert in alerts:
+        row = dict(alert)
+        row["timestamp"] = alert["timestamp"].strftime(TIME_FORMAT)
+        rows.append(row)
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(rows, f, indent=2)
+
+
+def read_summary(db_path):
+    """Read the counts back from the database."""
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+    summary = {
+        "events": cur.execute("SELECT COUNT(*) FROM events").fetchone()[0],
+        "rejected": cur.execute("SELECT COUNT(*) FROM rejected").fetchone()[0],
+        "alerts": cur.execute("SELECT COUNT(*) FROM alerts").fetchone()[0],
+        "by_rule": dict(cur.execute(
+            "SELECT rule_id, COUNT(*) FROM alerts GROUP BY rule_id ORDER BY rule_id").fetchall()),
+        "by_severity": dict(cur.execute(
+            "SELECT severity, COUNT(*) FROM alerts GROUP BY severity").fetchall()),
+    }
+    conn.close()
+    return summary
