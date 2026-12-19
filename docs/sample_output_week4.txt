@@ -1,0 +1,30 @@
+﻿Input file : data\sample_logs.csv
+
+ALERT-0001 | Low    | R6 | nightguard   | Successful login for 'nightguard' at 01:15:00, outside normal hours
+ALERT-0002 | Low    | R6 | nightowl     | Successful login for 'nightowl' at 02:30:00, outside normal hours
+ALERT-0003 | Low    | R6 | ghost        | Successful login for 'ghost' at 03:45:00, outside normal hours
+ALERT-0004 | High   | R3 | it_admin     | Privileged change USER_CREATED performed by 'it_admin' from 192.168.1.5
+ALERT-0005 | High   | R1 | admin        | 12 failed logins for user 'admin' within 300 seconds (threshold 5)
+ALERT-0006 | Medium | R1 | guest        | 5 failed logins for user 'guest' within 300 seconds (threshold 5)
+ALERT-0007 | Medium | R1 | root         | 6 failed logins for user 'root' within 300 seconds (threshold 5)
+ALERT-0008 | Medium | R1 | ali          | 6 failed logins for user 'ali' within 300 seconds (threshold 5)
+ALERT-0009 | High   | R2 | ali          | Successful login for 'ali' after 6 failed logins within 300 seconds
+ALERT-0010 | Medium | R1 | farhan       | 5 failed logins for user 'farhan' within 300 seconds (threshold 5)
+ALERT-0011 | High   | R2 | farhan       | Successful login for 'farhan' after 5 failed logins within 300 seconds
+ALERT-0012 | High   | R3 | svc_web      | Privileged change USER_CREATED performed by 'svc_web' from 203.0.113.20
+ALERT-0013 | High   | R3 | temp_user    | Privileged change ADDED_TO_ADMIN_GROUP performed by 'temp_user' from 203.0.113.21
+ALERT-0014 | High   | R3 | contractor   | Privileged change PRIVILEGE_CHANGE performed by 'contractor' from 203.0.113.22
+ALERT-0015 | Medium | R4 | 203.0.113.30 | 60 events from 203.0.113.30 within 60 seconds (threshold 50)
+ALERT-0016 | Medium | R4 | 203.0.113.31 | 50 events from 203.0.113.31 within 60 seconds (threshold 50)
+ALERT-0017 | Low    | R5 | intern       | 6 access denied events for 'intern' within 120 seconds (threshold 5)
+ALERT-0018 | Low    | R5 | vendor       | 5 access denied events for 'vendor' within 120 seconds (threshold 5)
+ALERT-0019 | Medium | R5 | tempstaff    | 10 access denied events for 'tempstaff' within 120 seconds (threshold 5)
+
+===== SUMMARY =====
+Events processed : 408
+Rows rejected    : 0
+Alerts generated : 19
+Alerts by rule   : R1=5, R2=2, R3=4, R4=2, R5=3, R6=3
+Alerts by severity: High=7, Medium=7, Low=5
+Processing time  : 0.016 seconds
+Saved to         : output/results.db and output/alerts.json
