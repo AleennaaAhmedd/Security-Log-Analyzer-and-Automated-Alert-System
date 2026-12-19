@@ -82,3 +82,93 @@ def rule_r2(events, config):
             alerts.append(make_alert("R2", "Successful login after failures", "High",
                                      event["timestamp"], user, reason, recent + [event]))
     return alerts
+# ---------------- Week 4: rules R3, R4, R5, R6 ----------------
+
+def group_by(events, field, event_type=None):
+    """Group events by a field (for example "source_ip").
+    If event_type is given, only events of that type are used."""
+    groups = {}
+    for event in events:
+        if event_type is not None and event["event_type"] != event_type:
+            continue
+        key = event[field]
+        if key:                                  # skip events where the field is empty
+            groups.setdefault(key, []).append(event)
+    return groups
+
+
+def rule_r3(events, config):
+    """R3: privileged account change (every matching event gives one alert)."""
+    alerts = []
+    for event in sort_by_time(events):
+        if event["event_type"] in config["event_types"]:
+            user = event["username"] or "unknown"
+            reason = ("Privileged change %s performed by '%s' from %s"
+                      % (event["event_type"], user, event["source_ip"] or "unknown address"))
+            alerts.append(make_alert("R3", "Privileged account change", "High",
+                                     event["timestamp"], user, reason, [event]))
+    return alerts
+
+
+def rule_r4(events, config):
+    """R4: unusual activity volume from one IP address inside one time window."""
+    threshold = config["threshold"]
+    window_seconds = config["window_seconds"]
+
+    alerts = []
+    for ip, ip_events in group_by(events, "source_ip").items():
+        window = best_window(ip_events, window_seconds)
+        count = len(window)
+        if count >= threshold:
+            reason = ("%d events from %s within %d seconds (threshold %d)"
+                      % (count, ip, window_seconds, threshold))
+            alerts.append(make_alert("R4", "Unusual activity volume", "Medium",
+                                     window[-1]["timestamp"], ip, reason, window))
+    return alerts
+
+
+def rule_r5(events, config):
+    """R5: repeated access denied for one user inside one time window."""
+    threshold = config["threshold"]
+    window_seconds = config["window_seconds"]
+    medium_count = threshold * config["medium_multiplier"]
+
+    alerts = []
+    for user, denied in group_by(events, "username", "ACCESS_DENIED").items():
+        window = best_window(denied, window_seconds)
+        count = len(window)
+        if count >= threshold:
+            severity = "Medium" if count >= medium_count else "Low"
+            reason = ("%d access denied events for '%s' within %d seconds (threshold %d)"
+                      % (count, user, window_seconds, threshold))
+            alerts.append(make_alert("R5", "Repeated access denied", severity,
+                                     window[-1]["timestamp"], user, reason, window))
+    return alerts
+
+
+def rule_r6(events, config):
+    """R6: successful login outside normal hours (start_hour <= hour < end_hour)."""
+    alerts = []
+    for event in sort_by_time(events):
+        if event["event_type"] != "LOGIN_SUCCESS":
+            continue
+        hour = event["timestamp"].hour
+        if config["start_hour"] <= hour < config["end_hour"]:
+            user = event["username"] or "unknown"
+            reason = ("Successful login for '%s' at %s, outside normal hours"
+                      % (user, event["timestamp"].strftime("%H:%M:%S")))
+            alerts.append(make_alert("R6", "Off-hours login", "Low",
+                                     event["timestamp"], user, reason, [event]))
+    return alerts
+
+
+def run_all_rules(events, config):
+    """Run all six rules and return all alerts in one list."""
+    alerts = []
+    alerts += rule_r1(events, config["R1"])
+    alerts += rule_r2(events, config["R2"])
+    alerts += rule_r3(events, config["R3"])
+    alerts += rule_r4(events, config["R4"])
+    alerts += rule_r5(events, config["R5"])
+    alerts += rule_r6(events, config["R6"])
+    return alerts
