@@ -4,5 +4,6 @@
   "R3": {"event_types": ["USER_CREATED", "ADDED_TO_ADMIN_GROUP", "PRIVILEGE_CHANGE"]},
   "R4": {"threshold": 50, "window_seconds": 60},
   "R5": {"threshold": 5, "window_seconds": 120, "medium_multiplier": 2},
-  "R6": {"start_hour": 0, "end_hour": 5}
+  "R6": {"start_hour": 0, "end_hour": 5},
+  "R7": {"distinct_users": 4, "window_seconds": 300}
 }

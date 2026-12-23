@@ -82,6 +82,8 @@ def rule_r2(events, config):
             alerts.append(make_alert("R2", "Successful login after failures", "High",
                                      event["timestamp"], user, reason, recent + [event]))
     return alerts
+
+
 # ---------------- Week 4: rules R3, R4, R5, R6 ----------------
 
 def group_by(events, field, event_type=None):
@@ -162,8 +164,43 @@ def rule_r6(events, config):
     return alerts
 
 
+def rule_r7(events, config):
+    """R7 (Week 7): password spraying = ONE IP address fails to log in as many
+    DIFFERENT users inside one time window."""
+    needed = config["distinct_users"]
+    window_seconds = config["window_seconds"]
+
+    failures = [e for e in events if e["event_type"] == "LOGIN_FAILED"
+                and e["source_ip"] and e["username"]]
+    alerts = []
+    for ip, ip_events in group_by(failures, "source_ip").items():
+        ip_events = sort_by_time(ip_events)
+        counts = {}                              # user -> failures inside the window
+        start = 0
+        best, best_users = [], 0
+        for end in range(len(ip_events)):
+            user = ip_events[end]["username"]
+            counts[user] = counts.get(user, 0) + 1
+            while (ip_events[end]["timestamp"] - ip_events[start]["timestamp"]).total_seconds() > window_seconds:
+                old = ip_events[start]["username"]
+                counts[old] -= 1
+                if counts[old] == 0:
+                    del counts[old]
+                start += 1
+            if len(counts) > best_users:
+                best_users = len(counts)
+                best = ip_events[start:end + 1]
+        if best_users >= needed:
+            severity = "High" if best_users >= needed * 2 else "Medium"
+            reason = ("%d different users failed to log in from %s within %d seconds (threshold %d)"
+                      % (best_users, ip, window_seconds, needed))
+            alerts.append(make_alert("R7", "Password spraying", severity,
+                                     best[-1]["timestamp"], ip, reason, best))
+    return alerts
+
+
 def run_all_rules(events, config):
-    """Run all six rules and return all alerts in one list."""
+    """Run all rules and return all alerts in one list. R7 runs only if it is in the config."""
     alerts = []
     alerts += rule_r1(events, config["R1"])
     alerts += rule_r2(events, config["R2"])
@@ -171,4 +208,6 @@ def run_all_rules(events, config):
     alerts += rule_r4(events, config["R4"])
     alerts += rule_r5(events, config["R5"])
     alerts += rule_r6(events, config["R6"])
+    if "R7" in config:
+        alerts += rule_r7(events, config["R7"])
     return alerts
