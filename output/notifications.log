@@ -1,0 +1,4 @@
+2026-12-23 12:10:42 | NOTIFY | ALERT-0002 | High | R1 | root | 12 failed logins for user 'root' within 300 seconds (threshold 5)
+2026-12-23 12:10:42 | NOTIFY | ALERT-0003 | High | R2 | root | Successful login for 'root' after 12 failed logins within 300 seconds
+2026-12-23 12:10:42 | NOTIFY | ALERT-0005 | High | R3 | backup2 | Privileged change USER_CREATED performed by 'backup2' from unknown address
+2026-12-23 12:10:42 | NOTIFY | ALERT-0006 | High | R3 | backup2 | Privileged change ADDED_TO_ADMIN_GROUP performed by 'backup2' from unknown address

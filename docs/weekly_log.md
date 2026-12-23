@@ -111,3 +111,15 @@ Blockers: none
 
 Next week:
 - Freeze the features, check the installation on a fresh clone, finish the report, prepare the demonstration and the viva.
+
+## Week 6 - Final polish (v1.0)
+- Feature freeze: no new code.
+- Fresh clone test: cloned the repo into a new folder, installed, ran 91 tests and main.py.
+- Final README, Chapter 8, References, Appendices A and B written.
+- Defect log written from my notes.
+- Tag D6-final.
+
+## Week 7 - Version 2.0
+- Added auth.log parser, R7, allowlist, MITRE labels, alert status, notifier, watch mode, new dashboard.
+- 25 new tests, total 116 passed. CSV results unchanged (19 alerts).
+- Tag D7-final.

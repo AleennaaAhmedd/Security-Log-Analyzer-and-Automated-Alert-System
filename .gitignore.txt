@@ -7,3 +7,5 @@ output/
 *.db
 .vscode/
 .idea/
+.pytest_cache/
+data/live_auth.log

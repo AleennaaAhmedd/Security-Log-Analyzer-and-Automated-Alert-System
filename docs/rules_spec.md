@@ -71,3 +71,10 @@
 ## Boundary semantics (used in tests)
 For N = 5: 4 events -> no alert, 5 events -> alert, 6 events -> alert.
 For the window: events exactly T seconds apart are inside the same window.
+
+## R7
+Purpose: detect password spraying. 
+Input: LOGIN_FAILED events with user and IP.
+Logic: per source IP, count different users failing inside window_seconds; alert when count >= distinct_users (default 4, 300 s).
+Severity: Medium, High at 2x. Entity: IP address. MITRE: T1110.003. Known 
+limits: a slow spray over hours is missed; shared NAT addresses can cause false positives.
