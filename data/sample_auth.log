@@ -1,0 +1,50 @@
+Mar  2 08:00:00 web01 sshd[1000]: Accepted password for sara from 192.168.1.20 port 500 ssh2
+Mar  2 12:00:00 web01 sshd[1000]: pam_unix(sshd:session): session closed for user sara
+Mar  2 08:10:00 web01 sshd[1000]: Accepted password for bilal from 192.168.1.21 port 501 ssh2
+Mar  2 12:10:00 web01 sshd[1000]: pam_unix(sshd:session): session closed for user bilal
+Mar  2 08:20:00 web01 sshd[1000]: Accepted password for hira from 192.168.1.22 port 502 ssh2
+Mar  2 12:20:00 web01 sshd[1000]: pam_unix(sshd:session): session closed for user hira
+Mar  2 08:30:00 web01 sshd[1000]: Accepted password for noor from 192.168.1.23 port 503 ssh2
+Mar  2 12:30:00 web01 sshd[1000]: pam_unix(sshd:session): session closed for user noor
+Mar  2 08:03:00 web01 CRON[1000]: pam_unix(cron:session): session opened for user root by (uid=0)
+Mar  2 08:30:00 web01 sshd[1000]: Failed password for sara from 192.168.1.20 port 5100 ssh2
+Mar  2 09:00:00 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4000
+Mar  2 09:00:00 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4000 ssh2
+Mar  2 09:00:08 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4001
+Mar  2 09:00:08 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4001 ssh2
+Mar  2 09:00:16 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4002
+Mar  2 09:00:16 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4002 ssh2
+Mar  2 09:00:24 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4003
+Mar  2 09:00:24 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4003 ssh2
+Mar  2 09:00:32 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4004
+Mar  2 09:00:32 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4004 ssh2
+Mar  2 09:00:40 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4005
+Mar  2 09:00:40 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4005 ssh2
+Mar  2 09:00:48 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4006
+Mar  2 09:00:48 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4006 ssh2
+Mar  2 09:00:56 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4007
+Mar  2 09:00:56 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4007 ssh2
+Mar  2 09:01:04 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4008
+Mar  2 09:01:04 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4008 ssh2
+Mar  2 09:01:12 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4009
+Mar  2 09:01:12 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4009 ssh2
+Mar  2 09:01:20 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4010
+Mar  2 09:01:20 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4010 ssh2
+Mar  2 09:01:28 web01 sshd[1000]: Invalid user root from 203.0.113.9 port 4011
+Mar  2 09:01:28 web01 sshd[1000]: Failed password for root from 203.0.113.9 port 4011 ssh2
+Mar  2 09:01:50 web01 sshd[1000]: Accepted password for root from 203.0.113.9 port 4100 ssh2
+Mar  2 10:00:00 web01 sshd[1000]: Failed password for invalid user admin from 198.51.100.7 port 6000 ssh2
+Mar  2 10:00:20 web01 sshd[1000]: Failed password for invalid user test from 198.51.100.7 port 6001 ssh2
+Mar  2 10:00:40 web01 sshd[1000]: Failed password for invalid user oracle from 198.51.100.7 port 6002 ssh2
+Mar  2 10:01:00 web01 sshd[1000]: Failed password for invalid user ubuntu from 198.51.100.7 port 6003 ssh2
+Mar  2 10:01:20 web01 sshd[1000]: Failed password for invalid user git from 198.51.100.7 port 6004 ssh2
+Mar  2 10:01:40 web01 sshd[1000]: Failed password for invalid user ftp from 198.51.100.7 port 6005 ssh2
+Mar  2 11:00:00 web01 useradd[2001]: new user: name=backup2, UID=1005, GID=1005, home=/home/backup2, shell=/bin/bash
+Mar  2 11:00:30 web01 usermod[2002]: add 'backup2' to group 'sudo'
+Mar  2 02:10:00 web01 sshd[1000]: Accepted publickey for deploy from 203.0.113.77 port 7000 ssh2
+Mar  2 14:00:00 web01 sudo[3000]: intern : command not allowed ; TTY=pts/0 ; PWD=/home/intern ; COMMAND=/bin/cat /etc/shadow
+Mar  2 14:00:15 web01 sudo[3000]: intern : command not allowed ; TTY=pts/0 ; PWD=/home/intern ; COMMAND=/bin/cat /etc/shadow
+Mar  2 14:00:30 web01 sudo[3000]: intern : command not allowed ; TTY=pts/0 ; PWD=/home/intern ; COMMAND=/bin/cat /etc/shadow
+Mar  2 14:00:45 web01 sudo[3000]: intern : command not allowed ; TTY=pts/0 ; PWD=/home/intern ; COMMAND=/bin/cat /etc/shadow
+Mar  2 14:01:00 web01 sudo[3000]: intern : command not allowed ; TTY=pts/0 ; PWD=/home/intern ; COMMAND=/bin/cat /etc/shadow
+this line is damaged and is not syslog
