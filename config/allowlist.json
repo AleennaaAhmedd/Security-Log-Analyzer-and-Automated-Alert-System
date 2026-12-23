@@ -1,0 +1,4 @@
+[
+  {"rule": "R3", "entity": "it_admin", "reason": "approved IT administrator creating an account"},
+  {"rule": "R6", "entity": "nightguard", "reason": "night-shift security guard, normal working hours"}
+]
