@@ -1,0 +1,11 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Security Log Analyzer{% endblock %}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body><div class="authbox">
+  <h1 style="text-align:center">&#128737; Security Log Analyzer</h1>
+  <p class="sub" style="text-align:center">Log analysis and Gmail security in one place</p>
+  {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  <div class="card">{% block content %}{% endblock %}</div>
+</div></body></html>

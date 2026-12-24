@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Account Settings{% endblock %}
+{% block content %}<h1>Account Settings</h1><p class="sub">Manage your profile and security.</p>
+<div class="grid2">
+<div class="card"><h2 style="margin-top:0">Profile</h2>
+<form method="post">{% csrf_token %}<p><label>Name</label>{{ form.name }}{{ form.name.errors }}</p>
+<p><label>E-mail (login)</label><input value="{{ request.user.email }}" disabled></p>
+<button type="submit">Save profile</button></form></div>
+<div class="card"><h2 style="margin-top:0">Account security</h2>
+<p>E-mail verified: <b>{{ request.user.email_verified|yesno:"Yes,No" }}</b></p>
+<p>Last login: {{ request.user.last_login|default:"-" }}</p>
+<p><a class="btn secondary" href="{% url 'accounts:password_change' %}">Change password</a></p>
+<h2>Gmail connection</h2>
+{% if connection %}<p>Connected as <b>{{ connection.google_email }}</b> (read-only){% if connection.needs_reconnect %} <span class="badge sev-medium">reconnect needed</span>{% endif %}</p>
+<p><a class="btn secondary" href="{% url 'gmailsec:home' %}">Manage Gmail</a></p>
+{% else %}<p class="muted">No Gmail account connected.</p><p><a class="btn secondary" href="{% url 'gmailsec:home' %}">Go to Gmail Security</a></p>{% endif %}
+<h2>Session</h2><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="danger" type="submit">Log out</button></form></div>
+</div>{% endblock %}

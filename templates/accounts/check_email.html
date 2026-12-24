@@ -1,0 +1,4 @@
+{% extends "base_auth.html" %}{% block content %}<h2 style="margin-top:0">Check your e-mail</h2>
+<p>We sent a verification link to <b>{{ email }}</b>. Open it to activate your account.</p>
+<p class="muted">Development mode: the e-mail text is printed in the terminal where the server runs.</p>
+<p><a href="{% url 'accounts:login' %}">Go to log in</a></p>{% endblock %}

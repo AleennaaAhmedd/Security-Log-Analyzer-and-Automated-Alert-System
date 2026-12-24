@@ -1,0 +1,3 @@
+{% extends "base_auth.html" %}{% block content %}
+{% if ok %}<h2 style="margin-top:0">E-mail verified</h2><p>Your account is active.</p><p><a class="btn" href="{% url 'accounts:login' %}">Log in</a></p>
+{% else %}<h2 style="margin-top:0">Link not valid</h2><p>The verification link is invalid or has expired. Log in page has a "Resend verification e-mail" box.</p><p><a href="{% url 'accounts:login' %}">Go to log in</a></p>{% endif %}{% endblock %}

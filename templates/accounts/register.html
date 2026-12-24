@@ -1,0 +1,7 @@
+{% extends "base_auth.html" %}{% block title %}Register{% endblock %}
+{% block content %}<h2 style="margin-top:0">Create account</h2>
+<form method="post">{% csrf_token %}
+{% for field in form %}<p><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</p>{% endfor %}
+<button type="submit">Register</button></form>
+<p class="muted">Passwords need at least 10 characters. You must verify your e-mail before logging in.</p>
+<p><a href="{% url 'accounts:login' %}">Already registered? Log in</a></p>{% endblock %}

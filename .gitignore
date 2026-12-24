@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+output/
+*.db
+.vscode/
+.idea/
+.pytest_cache/
+data/live_auth.log
+.env
+platform.sqlite3
+user_uploads/
+staticfiles/
+fresh-test/
