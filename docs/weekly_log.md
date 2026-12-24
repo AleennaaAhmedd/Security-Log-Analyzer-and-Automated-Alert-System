@@ -123,3 +123,10 @@ Next week:
 - Added auth.log parser, R7, allowlist, MITRE labels, alert status, notifier, watch mode, new dashboard.
 - 25 new tests, total 116 passed. CSV results unchanged (19 alerts).
 - Tag D7-final.
+
+## Version 3.0 (Phases 1 to 4)
+- Phase 1: Django project, e-mail login, verification, login lock, password reset, ownership model.
+- Phase 2: uploads and validation, engine glue (src/ unchanged), alerts, status, MITRE, history, in-memory sample dataset.
+- Phase 3: Google OAuth (state, PKCE, read-only scope), encrypted tokens, Gmail detector, e-mail alerts.
+- Phase 4: dashboard pages, reports (PDF/CSV/JSON), notifications, security tests.
+- Tests: 278 passed (116 engine + 162 platform).
