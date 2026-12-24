@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Security Alerts{% endblock %}
+{% block content %}<h1>Security Alerts</h1><p class="sub">Alerts from your own log and Gmail analyses.</p>
+<form method="get" class="filters card"><div style="flex:2"><label>Search</label>{{ form.q }}</div><div><label>Severity</label>{{ form.severity }}</div>
+<div><label>Status</label>{{ form.status }}</div><div><label>Rule</label><select name="rule"><option value="">All</option>{% for r in rules %}<option value="{{ r }}"{% if form.rule.value == r %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></div>
+<div><label>Source</label>{{ form.source }}</div><div style="flex:0"><button type="submit">Filter</button></div></form>
+{% include "analyzer/_alerts_table.html" with alerts=page %}
+<p class="muted">{{ page.paginator.count }} alert(s) &middot; page {{ page.number }} of {{ page.paginator.num_pages }}
+{% if page.has_previous %}<a href="?{{ query }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?{{ query }}&page={{ page.next_page_number }}">Next</a>{% endif %}</p>{% endblock %}

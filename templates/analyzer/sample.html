@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Sample Dataset{% endblock %}
+{% block content %}<h1>Sample Dataset (demo)</h1>
+<p class="sub">The original preloaded dataset. It is the same for every user. Running it here never creates alerts, history or reports in your personal workspace.</p>
+<div class="notice">Demo mode: results below are calculated now and are not saved anywhere.</div>
+<div class="card"><form method="get" class="filters"><div><label>Dataset</label><select name="source">{% for key, name in sources %}<option value="{{ key }}"{% if key == source %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+<div style="flex:0"><button class="secondary btn" type="submit">Show</button></div></form>
+<b>Preview</b> <span class="muted">(first lines of {{ label }})</span><pre>{% for line in preview %}{{ line }}
+{% endfor %}</pre>
+<form method="post" style="display:inline">{% csrf_token %}<button type="submit">Run demo analysis</button></form></div>
+{% if result %}
+<div class="cards"><div class="card kpi"><div class="label">Events</div><div class="value">{{ events }}</div></div>
+<div class="card kpi"><div class="label">Rejected</div><div class="value">{{ rejected }}</div></div>
+{% for name, n in counts.items %}<div class="card kpi k-{{ name|lower }}"><div class="label">{{ name }}</div><div class="value">{{ n }}</div></div>{% endfor %}</div>
+<p>Demo report: <a class="btn secondary small" href="{% url 'reports:sample' source 'pdf' %}">PDF</a>
+<a class="btn secondary small" href="{% url 'reports:sample' source 'csv' %}">CSV</a>
+<a class="btn secondary small" href="{% url 'reports:sample' source 'json' %}">JSON</a></p>
+<h2>Detected alerts ({{ alerts|length }})</h2>
+<div class="tablewrap"><table><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Reason</th><th>Account</th><th>Source IP</th><th>Time</th><th>MITRE</th><th>Evidence</th></tr>
+{% for a in alerts %}<tr><td>{{ a.engine_id }}</td><td><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span></td><td>{{ a.rule_id }}</td><td>{{ a.description }}</td>
+<td>{{ a.username }}</td><td>{{ a.source_ip }}</td><td>{{ a.timestamp|date:"Y-m-d H:i:s" }}</td><td>{{ a.mitre_id }} {{ a.mitre_name }}</td>
+<td><details><summary class="pill">{{ a.evidence|length }} events</summary>{% for e in a.evidence|slice:":6" %}<div class="muted">line {{ e.line_no }}: {{ e.timestamp }} {{ e.event_type }} {{ e.username }} {{ e.source_ip }}</div>{% endfor %}</details></td></tr>{% endfor %}</table></div>
+{% endif %}
+<h2>Detection rules</h2><div class="tablewrap"><table><tr><th>Rule</th><th>What it detects</th><th>MITRE ATT&amp;CK</th></tr>
+{% for r in rules %}<tr><td>{{ r.rule }}</td><td>{{ r.description }}</td><td>{% for tid, tname in r.techniques %}{{ tid }} {{ tname }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="muted">no label</span>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

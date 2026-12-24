@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ alert.code }}{% endblock %}
+{% block content %}<h1>{{ alert.code }} <span class="badge sev-{{ alert.severity|lower }}">{{ alert.severity }}</span></h1>
+<p class="sub">{{ alert.title }}</p>
+<div class="grid3"><div>
+<div class="card"><p>{{ alert.description }}</p>
+<table><tr><th>Rule</th><td>{{ alert.rule_id }} - {{ alert.rule_name }}</td></tr><tr><th>Time</th><td>{{ alert.timestamp|date:"Y-m-d H:i:s" }}</td></tr>
+<tr><th>Account / sender</th><td>{{ alert.username|default:"-" }}</td></tr><tr><th>Source IP</th><td>{{ alert.source_ip|default:"-" }}</td></tr>
+<tr><th>From analysis</th><td>{% if alert.run.kind == 'gmail' %}<a href="{% url 'gmailsec:home' %}?run={{ alert.run_id }}">{{ alert.run.title }}</a>{% else %}<a href="{% url 'analyzer:run_detail' alert.run_id %}">{{ alert.run.title }}</a>{% endif %}</td></tr>
+{% if alert.engine_id %}<tr><th>Engine alert ID</th><td>{{ alert.engine_id }}</td></tr>{% endif %}</table></div>
+<h2>MITRE ATT&amp;CK</h2><div class="card">{% if alert.mitre_id %}<p><b>{{ alert.mitre_id }} {{ alert.mitre_name }}</b> <span class="pill">{{ alert.tactic }}</span></p><p>{{ alert.mitre_explanation }}</p>
+{% for tid, tname in extra %}<p class="muted">Also relevant: {{ tid }} {{ tname }}</p>{% endfor %}<p class="muted">The label is context. It does not prove which technique an attacker used.</p>
+{% else %}<p class="muted">No ATT&amp;CK technique is assigned to this alert, because no single technique fits it clearly.</p>{% endif %}</div>
+<h2>Evidence</h2><div class="tablewrap"><table>
+{% if alert.evidence %}<tr>{% for k in alert.evidence.0.keys %}<th>{{ k }}</th>{% endfor %}</tr>
+{% for e in alert.evidence %}<tr>{% for v in e.values %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}{% else %}<tr><td class="muted">No evidence stored.</td></tr>{% endif %}</table></div>
+{% if alert.email_result %}<p><a class="btn secondary small" href="{% url 'gmailsec:result' alert.email_result.pk %}">Open full e-mail analysis</a></p>{% endif %}
+</div><div><div class="card"><b>Alert status</b><p>Current: <span class="badge st-{{ alert.status|slugify }}">{{ alert.status }}</span></p>
+<form method="post" action="{% url 'analyzer:alert_status' alert.pk %}">{% csrf_token %}<p><label>New status</label><select name="status">{% for s in statuses %}<option{% if s == alert.status %} selected{% endif %}>{{ s }}</option>{% endfor %}</select></p>
+<p><label>Note</label><textarea name="note" rows="4">{{ alert.note }}</textarea></p><button type="submit">Save</button></form></div></div></div>{% endblock %}

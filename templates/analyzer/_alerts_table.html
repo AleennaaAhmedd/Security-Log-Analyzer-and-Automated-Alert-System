@@ -1,0 +1,6 @@
+<div class="tablewrap"><table><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Title / reason</th><th>Account</th><th>Source IP</th><th>Time</th><th>MITRE</th><th>Status</th></tr>
+{% for a in alerts %}<tr><td><a href="{% url 'analyzer:alert_detail' a.pk %}">{{ a.code }}</a></td>
+<td><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span></td><td>{{ a.rule_id }}</td>
+<td>{{ a.title|truncatechars:70 }}<br><span class="muted">{{ a.description|truncatechars:110 }}</span></td><td>{{ a.username }}</td><td>{{ a.source_ip }}</td>
+<td>{{ a.timestamp|date:"Y-m-d H:i:s" }}</td><td>{{ a.mitre_id }}</td><td><span class="badge st-{{ a.status|slugify }}">{{ a.status }}</span></td></tr>
+{% empty %}<tr><td colspan="9" class="muted">No alerts.</td></tr>{% endfor %}</table></div>

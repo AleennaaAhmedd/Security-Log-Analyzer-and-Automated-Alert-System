@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}MITRE ATT&CK{% endblock %}
+{% block content %}<h1>MITRE ATT&amp;CK</h1><p class="sub">Techniques linked to your alerts. Labels are context, not proof.</p>
+<h2>Detected in your alerts</h2><div class="tablewrap"><table><tr><th>Technique</th><th>Tactic</th><th>Alerts</th><th>Rules</th><th>Explanation</th></tr>
+{% for t in detected %}<tr><td><b>{{ t.id }}</b> {{ t.name }}</td><td>{{ t.tactic }}</td><td>{{ t.count }}</td><td>{{ t.rules|join:", " }}</td><td>{{ t.explanation }}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No labelled alerts yet.</td></tr>{% endfor %}</table></div>
+<p class="muted">{{ unlabeled }} alert(s) have no label (for example R4 and R5 have no single matching technique).</p>
+<h2>Rule to technique mapping</h2><div class="tablewrap"><table><tr><th>Rule</th><th>Detects</th><th>Techniques</th></tr>
+{% for r in rule_table %}<tr><td>{{ r.rule }}</td><td>{{ r.description }}</td><td>{% for tid, tname in r.techniques %}{{ tid }} {{ tname }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="muted">no label</span>{% endfor %}</td></tr>{% endfor %}</table></div>{% endblock %}

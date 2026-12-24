@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Log Analyzer{% endblock %}
+{% block content %}<h1>Log Analyzer</h1><p class="sub">Upload your own CSV or Linux auth.log file. Only you can see it. Files are read as text and never executed.</p>
+<div class="card"><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+<div class="filters"><div style="flex:3"><label>Log file (.csv, .log, .txt, max 5 MB)</label>{{ form.file }}{{ form.file.errors }}</div>
+<div><label>Format</label>{{ form.log_format }}</div><div><label>Year (auth.log)</label>{{ form.year }}{{ form.year.errors }}</div>
+<div style="flex:0"><button type="submit">Upload</button></div></div>
+<p class="helptext">CSV needs the columns <code>timestamp</code> (YYYY-MM-DD HH:MM:SS) and <code>event_type</code>. Optional: source, username, source_ip, message.</p></form></div>
+<h2>Your uploads</h2><div class="tablewrap"><table><tr><th>Uploaded</th><th>File</th><th>Format</th><th>Status</th><th>Events</th><th>Alerts</th></tr>
+{% for r in runs %}<tr><td>{{ r.created_at|date:"d M Y H:i" }}</td><td><a href="{% url 'analyzer:run_detail' r.pk %}">{{ r.title }}</a></td><td>{{ r.log_format }}</td><td>{{ r.status }}</td><td>{{ r.items_analyzed }}</td><td>{{ r.alerts.count }}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No uploads yet.</td></tr>{% endfor %}</table></div>{% endblock %}

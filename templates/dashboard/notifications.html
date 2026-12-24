@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}
+{% block content %}<h1>Notifications</h1><p class="sub">In-app messages about important security events.</p>
+<form method="post" action="{% url 'dashboard:notifications_read_all' %}">{% csrf_token %}<button class="secondary btn small" type="submit">Mark all as read</button></form><br>
+<div class="tablewrap"><table><tr><th>When</th><th>Level</th><th>Message</th><th></th></tr>
+{% for n in notes %}<tr><td>{{ n.created_at|date:"d M Y H:i" }}</td><td><span class="badge sev-{{ n.level|lower }}">{{ n.level }}</span></td>
+<td>{% if not n.is_read %}<b>{% endif %}{{ n.title }}{% if not n.is_read %}</b>{% endif %}<br><span class="muted">{{ n.message }}</span></td>
+<td><form method="post" action="{% url 'dashboard:notification_read' n.pk %}">{% csrf_token %}<button class="small secondary btn" type="submit">{% if n.link %}Open{% else %}Mark read{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No notifications.</td></tr>{% endfor %}</table></div>{% endblock %}

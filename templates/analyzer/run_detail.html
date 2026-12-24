@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}{{ run.title }}{% endblock %}
+{% block content %}<h1>{{ run.title }}</h1>
+<p class="sub">{{ run.get_kind_display }} &middot; uploaded {{ run.created_at|date:"d M Y H:i" }} &middot; status: <b>{{ run.status }}</b>{% if run.error %} &middot; <span style="color:#ff8c8c">{{ run.error }}</span>{% endif %}</p>
+{% if run.kind == 'log' %}
+<div class="card"><b>File preview</b> <span class="muted">(first lines, plain text)</span><pre>{% for line in preview %}{{ line }}
+{% endfor %}</pre>
+<form method="post" action="{% url 'analyzer:run_analyze' run.pk %}" style="display:inline">{% csrf_token %}<button type="submit">{% if run.status == 'analyzed' %}Analyse again{% else %}Run analysis{% endif %}</button></form>
+<details style="display:inline-block"><summary class="btn danger small">Delete</summary>
+<form method="post" action="{% url 'analyzer:run_delete' run.pk %}">{% csrf_token %}<p class="muted">This deletes the file, the alerts and the results.</p><button class="danger small" type="submit">Yes, delete</button></form></details></div>{% endif %}
+{% if run.status == 'analyzed' %}
+<div class="cards"><div class="card kpi"><div class="label">Events analysed</div><div class="value">{{ run.items_analyzed }}</div></div>
+<div class="card kpi"><div class="label">Rejected lines</div><div class="value">{{ run.rejected_count }}</div></div>
+{% for name, n in counts.items %}<div class="card kpi k-{{ name|lower }}"><div class="label">{{ name }}</div><div class="value">{{ n }}</div></div>{% endfor %}</div>
+<p>Download report: 
+<a class="btn secondary small" href="{% url 'reports:run' run.pk 'pdf' %}">PDF</a>
+<a class="btn secondary small" href="{% url 'reports:run' run.pk 'csv' %}">CSV</a>
+<a class="btn secondary small" href="{% url 'reports:run' run.pk 'json' %}">JSON</a></p>
+<h2>Detected alerts</h2>{% include "analyzer/_alerts_table.html" %}{% endif %}{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Analysis History{% endblock %}
+{% block content %}<h1>Analysis History</h1><p class="sub">Only your own analyses.</p>
+<p><a class="btn secondary small" href="?">All</a> <a class="btn secondary small" href="?kind=log">Logs</a> <a class="btn secondary small" href="?kind=gmail">Gmail</a></p>
+<div class="tablewrap"><table><tr><th>Date</th><th>Type</th><th>Name</th><th>Status</th><th>Items</th><th>Alerts</th><th>Reports</th><th></th></tr>
+{% for r in runs %}<tr><td>{{ r.created_at|date:"d M Y H:i" }}</td><td>{{ r.get_kind_display }}</td>
+<td><a href="{% if r.kind == 'gmail' %}{% url 'gmailsec:home' %}?run={{ r.pk }}{% else %}{% url 'analyzer:run_detail' r.pk %}{% endif %}">{{ r.title }}</a></td><td>{{ r.status }}</td><td>{{ r.items_analyzed }}</td><td>{{ r.alerts.count }}</td>
+<td>{% if r.status == 'analyzed' %}<a href="{% url 'reports:run' r.pk 'pdf' %}">PDF</a> <a href="{% url 'reports:run' r.pk 'csv' %}">CSV</a> <a href="{% url 'reports:run' r.pk 'json' %}">JSON</a>{% endif %}</td>
+<td><details><summary class="btn danger small">Delete</summary><form method="post" action="{% url 'analyzer:run_delete' r.pk %}">{% csrf_token %}<button class="danger small" type="submit">Confirm</button></form></details></td></tr>
+{% empty %}<tr><td colspan="8" class="muted">No analyses yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load static %}{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Overview</h1><p class="sub">Your own security activity. Sample dataset results are never counted here.</p>
+<div class="cards">
+  <div class="card kpi" style="--c:#3e8ede"><div class="label">Log analyses</div><div class="value">{{ log_analyses }}</div><div class="hint">{{ gmail_analyses }} Gmail analyses</div></div>
+  <div class="card kpi" style="--c:#3e8ede"><div class="label">Alerts</div><div class="value">{{ alert_total }}</div><div class="hint">{{ open_alerts }} open</div></div>
+  <div class="card kpi" style="--c:#e5484d"><div class="label">Critical + High</div><div class="value">{{ critical_high }}</div><div class="hint">needs attention</div></div>
+  <div class="card kpi" style="--c:#f5a623"><div class="label">Suspicious e-mails</div><div class="value">{{ suspicious_emails }}</div><div class="hint">from Gmail analyses</div></div>
+  <div class="card kpi" style="--c:{% if connection and not connection.needs_reconnect %}#3db46d{% else %}#8a94a6{% endif %}"><div class="label">Gmail</div>
+    <div class="value" style="font-size:1.1rem;padding-top:6px">{% if connection %}{% if connection.needs_reconnect %}Reconnect needed{% else %}Connected{% endif %}{% else %}Not connected{% endif %}</div>
+    <div class="hint">{% if connection %}{{ connection.google_email }}{% else %}<a href="{% url 'gmailsec:home' %}">Connect</a>{% endif %}</div></div>
+</div>
+{% if alert_total %}
+<div class="grid2">
+  <div class="card"><b>Alerts by severity</b><div class="chartbox"><canvas id="severityChart"></canvas></div></div>
+  <div class="card"><b>Alerts by detection rule</b><div class="chartbox"><canvas id="rulesChart"></canvas></div></div>
+</div>
+{{ chart_severity|json_script:"chart-severity" }}{{ chart_rules|json_script:"chart-rules" }}
+{% else %}<div class="card"><p>No alerts yet. Start with the <a href="{% url 'analyzer:sample' %}">Sample Dataset</a> demo, or <a href="{% url 'analyzer:home' %}">upload your own log</a>.</p></div>{% endif %}
+<div class="grid2">
+<div><h2>Recent alerts</h2><div class="tablewrap"><table><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Title</th></tr>
+{% for a in recent_alerts %}<tr><td><a href="{% url 'analyzer:alert_detail' a.pk %}">{{ a.code }}</a></td><td><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span></td><td>{{ a.rule_id }}</td><td>{{ a.title|truncatechars:60 }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No alerts yet.</td></tr>{% endfor %}</table></div></div>
+<div><h2>Recent activity</h2><div class="tablewrap"><table><tr><th>When</th><th>Type</th><th>Name</th><th>Status</th></tr>
+{% for r in recent_runs %}<tr><td>{{ r.created_at|date:"d M H:i" }}</td><td>{{ r.get_kind_display }}</td><td><a href="{% if r.kind == 'gmail' %}{% url 'gmailsec:home' %}?run={{ r.pk }}{% else %}{% url 'analyzer:run_detail' r.pk %}{% endif %}">{{ r.title|truncatechars:34 }}</a></td><td>{{ r.status }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">Nothing analysed yet.</td></tr>{% endfor %}</table></div></div>
+</div>{% endblock %}
+{% block scripts %}{% if alert_total %}<script src="{% static 'js/chart.umd.js' %}"></script><script src="{% static 'js/charts.js' %}"></script>{% endif %}{% endblock %}

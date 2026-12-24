@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}<h1>Reports</h1><p class="sub">Reports of your own analyses (PDF, CSV, JSON). Sample dataset reports are on the <a href="{% url 'analyzer:sample' %}">Sample Dataset</a> page and are kept separate.</p>
+<div class="tablewrap"><table><tr><th>Analysis date</th><th>Type</th><th>Name</th><th>Alerts</th><th>Download</th></tr>
+{% for r in runs %}<tr><td>{{ r.analyzed_at|date:"d M Y H:i" }}</td><td>{{ r.get_kind_display }}</td><td>{{ r.title }}</td><td>{{ r.alerts.count }}</td>
+<td><a class="btn small" href="{% url 'reports:run' r.pk 'pdf' %}">PDF</a> <a class="btn small secondary" href="{% url 'reports:run' r.pk 'csv' %}">CSV</a> <a class="btn small secondary" href="{% url 'reports:run' r.pk 'json' %}">JSON</a></td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No finished analyses yet.</td></tr>{% endfor %}</table></div>{% endblock %}

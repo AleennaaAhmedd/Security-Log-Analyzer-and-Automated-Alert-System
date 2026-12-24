@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Security Log Analyzer{% endblock %}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="brand">&#128737; Security Log Analyzer<small>Version 3.0 platform</small></div>
+  {% url 'dashboard:overview' as u_over %}{% url 'analyzer:sample' as u_sample %}{% url 'analyzer:home' as u_log %}
+  {% url 'gmailsec:home' as u_gm %}{% url 'analyzer:alerts' as u_al %}{% url 'analyzer:mitre' as u_mi %}
+  {% url 'reports:list' as u_rep %}{% url 'analyzer:history' as u_his %}{% url 'accounts:settings' as u_set %}
+  <nav class="nav">
+    <a href="{{ u_over }}" class="{% if request.path == u_over %}active{% endif %}">Overview</a>
+    <div class="group">Analysis</div>
+    <a href="{{ u_sample }}" class="{% if request.path == u_sample %}active{% endif %}">Sample Dataset</a>
+    <a href="{{ u_log }}" class="{% if '/analyzer/run' in request.path or request.path == u_log %}active{% endif %}">Log Analyzer</a>
+    <a href="{{ u_gm }}" class="{% if '/gmail/' in request.path %}active{% endif %}">Gmail Security</a>
+    <div class="group">Monitoring</div>
+    <a href="{{ u_al }}" class="{% if '/analyzer/alerts' in request.path %}active{% endif %}">Security Alerts</a>
+    <a href="{{ u_mi }}" class="{% if request.path == u_mi %}active{% endif %}">MITRE ATT&amp;CK</a>
+    <div class="group">Records</div>
+    <a href="{{ u_rep }}" class="{% if request.path == u_rep %}active{% endif %}">Reports</a>
+    <a href="{{ u_his }}" class="{% if request.path == u_his %}active{% endif %}">Analysis History</a>
+    <a href="{{ u_set }}" class="{% if '/accounts/settings' in request.path %}active{% endif %}">Account Settings</a>
+  </nav>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <a class="bell" href="{% url 'dashboard:notifications' %}">Notifications{% if unread_count %}<b>{{ unread_count }}</b>{% endif %}</a>
+    <span class="muted">{{ request.user.name }} ({{ request.user.email }})</span>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="small secondary btn" type="submit">Log out</button></form>
+  </div>
+  <div class="content">
+    {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</div></div>
+{% block scripts %}{% endblock %}
+</body></html>
