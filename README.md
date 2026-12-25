@@ -44,7 +44,7 @@ Optional admin account: `.\venv\Scripts\python.exe manage.py createsuperuser` (a
 
 ## Run the tests
 ```
-.\venv\Scripts\python.exe -m pytest -v
+Run .\venv\Scripts\python.exe -m pytest -v from the project root. Do not keep a fresh-clone test folder inside the project; pytest.ini ignores fresh-test*
 ```
 
 ## Google Cloud setup for Gmail (needed only for the Gmail module)

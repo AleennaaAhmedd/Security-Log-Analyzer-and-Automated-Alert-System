@@ -11,7 +11,7 @@
 <p>No Gmail account connected. You will log in on Google's own page and approve read-only access.</p>
 <form method="post" action="{% url 'gmailsec:connect' %}">{% csrf_token %}<button type="submit">Connect Gmail</button></form>{% endif %}</div>
 {% if run %}<h2>{{ run.title }} <span class="muted">({{ run.created_at|date:"d M Y H:i" }})</span></h2>
-<div class="cards">{% for name, n in summary.items %}<a class="card kpi" style="--c:{% if name == 'Safe' %}#3db46d{% elif name == 'Suspicious' %}#f5a623{% elif name == 'Phishing' %}#e5484d{% else %}#b3261e{% endif %};color:inherit" href="?run={{ run.pk }}&class={{ name }}"><div class="label">{{ name }}</div><div class="value">{{ n }}</div></a>{% endfor %}</div>
+<div class="cards">{% for name, n in summary.items %}<a class="card kpi {% if name == 'Safe' %}k-ok{% elif name == 'Suspicious' %}k-medium{% elif name == 'Phishing' %}k-high{% else %}k-critical{% endif %}" style="color:inherit" href="?run={{ run.pk }}&class={{ name }}"><div class="label">{{ name }}</div><div class="value">{{ n }}</div></a>{% endfor %}</div>
 <p>{% if wanted %}Showing: <b>{{ wanted }}</b> <a href="?run={{ run.pk }}">show all</a>{% endif %}
 Report: <a class="btn secondary small" href="{% url 'reports:run' run.pk 'pdf' %}">PDF</a> <a class="btn secondary small" href="{% url 'reports:run' run.pk 'csv' %}">CSV</a> <a class="btn secondary small" href="{% url 'reports:run' run.pk 'json' %}">JSON</a></p>
 <div class="tablewrap"><table><tr><th>Subject</th><th>Sender</th><th>Received</th><th>Classification</th><th>Score</th><th>Main reasons</th></tr>

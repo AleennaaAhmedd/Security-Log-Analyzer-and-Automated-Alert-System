@@ -9,7 +9,7 @@ Command: `.\venv\Scripts\python.exe -m pytest -v`
 | Phase 2: upload validation, R1-R7 through the platform, alerts, MITRE, history, sample separation | tests_web/test_phase2_logs.py | 34 |
 | Phase 3: Gmail OAuth (mocked), tokens, analysis, Gmail isolation | tests_web/test_phase3_gmail.py | 49 |
 | Phase 4: isolation, reports, dashboard, CSRF, XSS, SQL injection, headers | tests_web/test_phase4_platform.py | 36 |
-| **Total** | | **278** |
+| **Total** | | **279** |
 
 Results were produced on Django 6.1 and Django 5.2 (all passed).
 

@@ -18,22 +18,22 @@ from storage import STATUSES, get_statuses, set_status     # noqa: E402
 DEFAULT_DB = "output/results.db"
 RESULT_FOLDER = "docs/results"
 SEVERITY_ORDER = ["High", "Medium", "Low"]
-SEVERITY_COLOR = {"High": "#E5484D", "Medium": "#F5A623", "Low": "#3E8EDE"}
-STATUS_COLOR = {"New": "#E5484D", "Investigating": "#F5A623",
-                "Resolved": "#3DB46D", "False Positive": "#8A94A6"}
+SEVERITY_COLOR = {"High": "#E8651A", "Medium": "#F2A900", "Low": "#2F5FD0"}
+STATUS_COLOR = {"New": "#E8651A", "Investigating": "#F2A900",
+                "Resolved": "#2E9E5B", "False Positive": "#7E3FC4"}
 
 st.set_page_config(page_title="Security Log Analyzer", page_icon="🛡️", layout="wide")
 
 st.markdown("""
 <style>
 .block-container {padding-top: 1.4rem;}
-.kpi {background:#172033; border:1px solid #26324a; border-left:5px solid var(--c);
+.kpi {background:#FFFFFF; border:1px solid #E0D5E4; border-left:5px solid var(--c);
       border-radius:6px; padding:12px 16px;}
-.kpi .label {color:#9AA6BD; font-size:0.78rem; text-transform:uppercase; letter-spacing:.05em;}
-.kpi .value {font-size:2rem; font-weight:700; color:#E6EAF2; line-height:1.2;}
-.kpi .sub {color:#9AA6BD; font-size:0.78rem;}
-.badge {padding:2px 10px; border-radius:10px; font-size:0.8rem; font-weight:600; color:#0F1623;}
-.panel-title {font-weight:600; margin:0.2rem 0 0.4rem 0; color:#C9D2E3;}
+.kpi .label {color:#6D5F76; font-size:0.78rem; text-transform:uppercase; letter-spacing:.05em;}
+.kpi .value {font-size:2rem; font-weight:700; color:#2A1F30; line-height:1.2;}
+.kpi .sub {color:#6D5F76; font-size:0.78rem;}
+.badge {padding:2px 10px; border-radius:10px; font-size:0.8rem; font-weight:600; color:#FFFFFF;}
+.panel-title {font-weight:600; margin:0.2rem 0 0.4rem 0; color:#7B1E3A;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -77,7 +77,7 @@ def severity_scale():
     return alt.Scale(domain=SEVERITY_ORDER, range=[SEVERITY_COLOR[s] for s in SEVERITY_ORDER])
 
 
-def bar_chart(data, category, value, title, color="#3E8EDE", height=240):
+def bar_chart(data, category, value, title, color="#7B1E3A", height=240):
     chart = (alt.Chart(data).mark_bar(color=color, cornerRadiusEnd=3, size=16)
              .encode(y=alt.Y(category + ":N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
                      x=alt.X(value + ":Q", title=None, axis=alt.Axis(tickMinStep=1)),
@@ -110,12 +110,12 @@ if page == "Overview":
     counts = alerts["severity"].value_counts()
     open_count = int((alerts["status"].isin(["New", "Investigating"])).sum())
     c = st.columns(6)
-    kpi(c[0], "Events", len(events), "#8A94A6", "%d rejected rows" % len(rejected))
-    kpi(c[1], "Alerts", len(alerts), "#3E8EDE", "%d open" % open_count)
+    kpi(c[0], "Events", len(events), "#7E3FC4", "%d rejected rows" % len(rejected))
+    kpi(c[1], "Alerts", len(alerts), "#2F5FD0", "%d open" % open_count)
     kpi(c[2], "High", int(counts.get("High", 0)), SEVERITY_COLOR["High"], "needs attention")
     kpi(c[3], "Medium", int(counts.get("Medium", 0)), SEVERITY_COLOR["Medium"], "review")
     kpi(c[4], "Low", int(counts.get("Low", 0)), SEVERITY_COLOR["Low"], "informational")
-    kpi(c[5], "Rules fired", alerts["rule_id"].nunique(), "#8A94A6", "of the loaded rules")
+    kpi(c[5], "Rules fired", alerts["rule_id"].nunique(), "#7E3FC4", "of the loaded rules")
     st.write("")
 
     left, right = st.columns([2, 1])
@@ -138,7 +138,7 @@ if page == "Overview":
     with right:
         st.markdown('<div class="panel-title">Alerts by severity</div>', unsafe_allow_html=True)
         if len(alerts):
-            donut = (alt.Chart(alerts).mark_arc(innerRadius=60, stroke="#0F1623", strokeWidth=2)
+            donut = (alt.Chart(alerts).mark_arc(innerRadius=60, stroke="#FFFFFF", strokeWidth=2)
                      .encode(theta="count():Q",
                              color=alt.Color("severity:N", scale=severity_scale(),
                                              legend=alt.Legend(orient="bottom", title=None)),
@@ -187,7 +187,7 @@ elif page == "Security Alerts":
     st.caption("%d of %d alerts" % (len(shown), len(alerts)))
 
     def color_severity(value):
-        return "background-color:%s; color:#0F1623; font-weight:600" % SEVERITY_COLOR.get(value, "#8A94A6")
+        return "background-color:%s; color:#FFFFFF; font-weight:600" % SEVERITY_COLOR.get(value, "#7E3FC4")
 
     table = shown[["alert_id", "timestamp", "severity", "rule_id", "rule_name", "affected_entity",
                    "mitre_id", "status", "reason"]]

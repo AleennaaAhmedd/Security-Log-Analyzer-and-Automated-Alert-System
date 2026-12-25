@@ -7,7 +7,7 @@
 <input type="hidden" name="next" value="{{ next }}">
 <button type="submit">Log in</button></form>
 <p><a href="{% url 'accounts:password_reset' %}">Forgot password?</a> &middot; <a href="{% url 'accounts:register' %}">Create account</a></p>
-<hr style="border-color:#26324a"><form method="post" action="{% url 'accounts:resend' %}">{% csrf_token %}
+<hr class="hr-line"><form method="post" action="{% url 'accounts:resend' %}">{% csrf_token %}
 <label>Resend verification e-mail</label><input type="email" name="email" placeholder="your e-mail" required>
 <p><button class="secondary btn small" type="submit">Resend</button></p></form>
 {% endblock %}

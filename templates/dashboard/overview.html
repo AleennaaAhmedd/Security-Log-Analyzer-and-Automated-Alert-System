@@ -2,11 +2,11 @@
 {% block content %}
 <h1>Overview</h1><p class="sub">Your own security activity. Sample dataset results are never counted here.</p>
 <div class="cards">
-  <div class="card kpi" style="--c:#3e8ede"><div class="label">Log analyses</div><div class="value">{{ log_analyses }}</div><div class="hint">{{ gmail_analyses }} Gmail analyses</div></div>
-  <div class="card kpi" style="--c:#3e8ede"><div class="label">Alerts</div><div class="value">{{ alert_total }}</div><div class="hint">{{ open_alerts }} open</div></div>
-  <div class="card kpi" style="--c:#e5484d"><div class="label">Critical + High</div><div class="value">{{ critical_high }}</div><div class="hint">needs attention</div></div>
-  <div class="card kpi" style="--c:#f5a623"><div class="label">Suspicious e-mails</div><div class="value">{{ suspicious_emails }}</div><div class="hint">from Gmail analyses</div></div>
-  <div class="card kpi" style="--c:{% if connection and not connection.needs_reconnect %}#3db46d{% else %}#8a94a6{% endif %}"><div class="label">Gmail</div>
+  <div class="card kpi k-accent"><div class="label">Log analyses</div><div class="value">{{ log_analyses }}</div><div class="hint">{{ gmail_analyses }} Gmail analyses</div></div>
+  <div class="card kpi k-purple"><div class="label">Alerts</div><div class="value">{{ alert_total }}</div><div class="hint">{{ open_alerts }} open</div></div>
+  <div class="card kpi k-high"><div class="label">Critical + High</div><div class="value">{{ critical_high }}</div><div class="hint">needs attention</div></div>
+  <div class="card kpi k-medium"><div class="label">Suspicious e-mails</div><div class="value">{{ suspicious_emails }}</div><div class="hint">from Gmail analyses</div></div>
+  <div class="card kpi {% if connection and not connection.needs_reconnect %}k-ok{% else %}k-informational{% endif %}"><div class="label">Gmail</div>
     <div class="value" style="font-size:1.1rem;padding-top:6px">{% if connection %}{% if connection.needs_reconnect %}Reconnect needed{% else %}Connected{% endif %}{% else %}Not connected{% endif %}</div>
     <div class="hint">{% if connection %}{{ connection.google_email }}{% else %}<a href="{% url 'gmailsec:home' %}">Connect</a>{% endif %}</div></div>
 </div>

@@ -13,7 +13,7 @@ Decisions:
 - Use synthetic CSV logs, SQLite storage, and a command-line interface.
 - Keep the code simple: plain functions and dictionaries.
 
-Blockers: [write honestly, or "none"]
+Blockers: none
 
 Next week:
 - Build the labelled dataset and data dictionary, draw the architecture diagram,
